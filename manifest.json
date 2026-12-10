@@ -1,8 +1,8 @@
 {
   "name": "North Coast Tides",
   "short_name": "Tides",
-  "start_url": "./",
-  "scope": "./",
+  "start_url": "/North-Coast-Tides/",
+  "scope": "/North-Coast-Tides/",
   "display": "standalone",
   "background_color": "#14171c",
   "theme_color": "#14171c",
@@ -11,7 +11,7 @@
       "src": "https://cdn-icons-png.flaticon.com/512/4005/4005837.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ]
 }

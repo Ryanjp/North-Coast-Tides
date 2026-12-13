@@ -198,6 +198,50 @@
       color: #b45309 !important;
     }
 
+    /* Subtle 80s Synthwave Theme Overrides (Dark Mode) */
+    html.dark.synth-mode body { background-color: #0b0714 !important; }
+    html.dark.synth-mode #appShell,
+    html.dark.synth-mode #topAppHeader,
+    html.dark.synth-mode #canvasContainer,
+    html.dark.synth-mode #settingsPanel {
+      background-color: #110b20 !important;
+      border-color: rgba(244, 63, 142, 0.16) !important;
+    }
+    html.dark.synth-mode section.bg-\[\#161a20\],
+    html.dark.oled-mode section.bg-\[\#161a20\] {
+      background-color: #150e28 !important;
+      border-color: rgba(34, 211, 238, 0.14) !important;
+    }
+    html.dark.synth-mode #drawerTopHandle,
+    html.dark.synth-mode .drawer-sheet {
+      background-color: #140d26 !important;
+      border-color: rgba(244, 63, 142, 0.22) !important;
+    }
+    html.dark.synth-mode .bg-\[\#1b1f26\],
+    html.dark.synth-mode .bg-\[\#1b2027\],
+    html.dark.synth-mode .bg-\[\#1e232b\],
+    html.dark.synth-mode .bg-\[\#222730\] {
+      background-color: #1a1230 !important;
+      border-color: rgba(34, 211, 238, 0.14) !important;
+    }
+    html.dark.synth-mode .bg-\[\#20252d\],
+    html.dark.synth-mode .bg-\[\#232830\] {
+      background-color: #231840 !important;
+      border-color: rgba(244, 63, 142, 0.18) !important;
+    }
+    html.dark.synth-mode #tideCanvas {
+      background-image: radial-gradient(circle at 50% 18%, rgba(244, 63, 142, 0.08), transparent 58%);
+    }
+    html.light.synth-mode #appShell,
+    html.light.synth-mode #topAppHeader,
+    html.light.synth-mode #canvasContainer,
+    html.light.synth-mode #settingsPanel {
+      background-color: #faf6fc !important;
+    }
+    html.light.synth-mode section.bg-\[\#161a20\] {
+      background-color: #f3eaf8 !important;
+    }
+
     .drawer-animating {
       transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
     }
@@ -657,7 +701,8 @@
       { id: 'sandstone', name: 'Driftwood', hex: '#c7a778', rgb: '199, 167, 120' },
       { id: 'ochre', name: 'Marigold', hex: '#dca048', rgb: '220, 160, 72' },
       { id: 'amber', name: 'Terracotta', hex: '#d87a56', rgb: '216, 122, 86' },
-      { id: 'rose', name: 'Tidepool Rose', hex: '#c8687a', rgb: '200, 104, 122' }
+      { id: 'rose', name: 'Tidepool Rose', hex: '#c8687a', rgb: '200, 104, 122' },
+      { id: 'synthwave', name: "Synthwave '84", hex: '#f43f8e', rgb: '244, 63, 142', secondaryHex: '#22d3ee', secondaryRgb: '34, 211, 238', lightHex: '#d92678', lightRgb: '217, 38, 120', lightSecondaryHex: '#0891b2', lightSecondaryRgb: '8, 145, 178' }
     ];
 
     const MIN_DAY_OFFSET = -65;
@@ -701,7 +746,13 @@
     function getPalette() {
       const base = PALETTES.find(p => p.id === state.paletteId) || PALETTES[4];
       if (state.themeMode === 'light' && base.lightHex) {
-        return { ...base, hex: base.lightHex, rgb: base.lightRgb };
+        return {
+          ...base,
+          hex: base.lightHex,
+          rgb: base.lightRgb,
+          secondaryHex: base.lightSecondaryHex || base.secondaryHex,
+          secondaryRgb: base.lightSecondaryRgb || base.secondaryRgb
+        };
       }
       return base;
     }
@@ -1219,6 +1270,7 @@
       document.documentElement.style.setProperty('--accent', p.hex);
       document.documentElement.style.setProperty('--accent-rgb', p.rgb);
       document.documentElement.classList.toggle('oled-mode', p.id === 'oled');
+      document.documentElement.classList.toggle('synth-mode', p.id === 'synthwave');
     }
 
     function applyPalette(paletteId) {
@@ -1238,7 +1290,8 @@
       syncAccentCssVars();
       const themeMeta = document.querySelector('meta[name="theme-color"]');
       if (themeMeta) {
-        themeMeta.setAttribute('content', isLight ? '#f4f7fa' : (state.paletteId === 'oled' ? '#000000' : '#14171c'));
+        const darkMeta = state.paletteId === 'oled' ? '#000000' : state.paletteId === 'synthwave' ? '#110b20' : '#14171c';
+        themeMeta.setAttribute('content', isLight ? (state.paletteId === 'synthwave' ? '#faf6fc' : '#f4f7fa') : darkMeta);
       }
       updatePaletteSliderUI();
       renderSettings();
@@ -1471,7 +1524,9 @@
       if (isLight) {
         // In Light Mode, fill the entire plot with subtle dusk/night shading,
         // then punch out brighter daylight bands so daytime is clearly lighter than night.
-        ctx.fillStyle = 'rgba(15, 23, 42, 0.065)';
+        ctx.fillStyle = state.paletteId === 'synthwave'
+          ? 'rgba(88, 28, 135, 0.065)'
+          : 'rgba(15, 23, 42, 0.065)';
         ctx.fillRect(0, 0, canvasWidth, visibleGraphBottom);
 
         ctx.fillStyle = 'rgba(255, 255, 255, 0.78)';
@@ -1489,7 +1544,9 @@
       } else {
         ctx.fillStyle = state.paletteId === 'oled'
           ? 'rgba(255, 255, 255, 0.048)'
-          : 'rgba(255, 255, 255, 0.036)';
+          : state.paletteId === 'synthwave'
+            ? 'rgba(34, 211, 238, 0.048)'
+            : 'rgba(255, 255, 255, 0.036)';
         for (let dIdx = minDayIdx; dIdx <= maxDayIdx; dIdx++) {
           const dl = getDaylightHours(today.civilDays + dIdx, station.lat);
           const dayOffsetFromCenter = dIdx - daylightCenterDay;
@@ -1514,13 +1571,14 @@
         ctx.beginPath();
         ctx.moveTo(0, y);
         ctx.lineTo(canvasWidth, y);
+        const isSynth = state.paletteId === 'synthwave';
         ctx.strokeStyle = ft === 0
-          ? (isLight ? 'rgba(15, 23, 42, 0.18)' : 'rgba(255, 255, 255, 0.14)')
-          : (isLight ? 'rgba(15, 23, 42, 0.07)' : 'rgba(255, 255, 255, 0.05)');
+          ? (isLight ? (isSynth ? 'rgba(217, 38, 120, 0.24)' : 'rgba(15, 23, 42, 0.18)') : (isSynth ? 'rgba(34, 211, 238, 0.26)' : 'rgba(255, 255, 255, 0.14)'))
+          : (isLight ? (isSynth ? 'rgba(126, 34, 206, 0.08)' : 'rgba(15, 23, 42, 0.07)') : (isSynth ? 'rgba(244, 63, 142, 0.08)' : 'rgba(255, 255, 255, 0.05)'));
         ctx.lineWidth = 1;
         ctx.stroke();
 
-        ctx.fillStyle = ft === 0 ? (isLight ? '#334155' : '#94a3b8') : '#64748b';
+        ctx.fillStyle = ft === 0 ? (isLight ? '#334155' : (isSynth ? '#67e8f9' : '#94a3b8')) : '#64748b';
         ctx.fillText(`${ft} ft`, 12, y - 4);
       });
 
@@ -1560,6 +1618,7 @@
       }
 
       if (pts.length > 1) {
+        const isSynth = state.paletteId === 'synthwave';
         const peakAccent = adjustHexSaturationAndLightness(
           palette.hex,
           isLight ? 0.16 : 0.18,
@@ -1568,10 +1627,17 @@
         const spanBottom = Math.max(minWaveY + 40, maxWaveY);
 
         const areaGrad = ctx.createLinearGradient(0, minWaveY, 0, visibleGraphBottom);
-        areaGrad.addColorStop(0, `rgba(${peakAccent.rgb}, ${isLight ? 0.28 : 0.32})`);
-        areaGrad.addColorStop(0.32, `rgba(${palette.rgb}, ${isLight ? 0.18 : 0.21})`);
-        areaGrad.addColorStop(0.85, `rgba(${palette.rgb}, 0.03)`);
-        areaGrad.addColorStop(1, `rgba(${palette.rgb}, 0.0)`);
+        if (isSynth) {
+          areaGrad.addColorStop(0, `rgba(${peakAccent.rgb}, ${isLight ? 0.26 : 0.34})`);
+          areaGrad.addColorStop(0.45, `rgba(${palette.secondaryRgb}, ${isLight ? 0.14 : 0.18})`);
+          areaGrad.addColorStop(0.88, `rgba(${palette.secondaryRgb}, 0.03)`);
+          areaGrad.addColorStop(1, `rgba(${palette.secondaryRgb}, 0.0)`);
+        } else {
+          areaGrad.addColorStop(0, `rgba(${peakAccent.rgb}, ${isLight ? 0.28 : 0.32})`);
+          areaGrad.addColorStop(0.32, `rgba(${palette.rgb}, ${isLight ? 0.18 : 0.21})`);
+          areaGrad.addColorStop(0.85, `rgba(${palette.rgb}, 0.03)`);
+          areaGrad.addColorStop(1, `rgba(${palette.rgb}, 0.0)`);
+        }
 
         ctx.beginPath();
         ctx.moveTo(pts[0].x, visibleGraphBottom);
@@ -1582,13 +1648,20 @@
         ctx.fill();
 
         const strokeGrad = ctx.createLinearGradient(0, minWaveY, 0, spanBottom);
-        strokeGrad.addColorStop(0, peakAccent.hex);
-        strokeGrad.addColorStop(0.35, palette.hex);
-        strokeGrad.addColorStop(1, palette.hex);
+        if (isSynth) {
+          strokeGrad.addColorStop(0, peakAccent.hex);
+          strokeGrad.addColorStop(0.42, palette.hex);
+          strokeGrad.addColorStop(0.92, palette.secondaryHex);
+          strokeGrad.addColorStop(1, palette.secondaryHex);
+        } else {
+          strokeGrad.addColorStop(0, peakAccent.hex);
+          strokeGrad.addColorStop(0.35, palette.hex);
+          strokeGrad.addColorStop(1, palette.hex);
+        }
 
         ctx.save();
-        ctx.shadowColor = `rgba(${peakAccent.rgb}, ${isLight ? 0.26 : 0.42})`;
-        ctx.shadowBlur = 9;
+        ctx.shadowColor = `rgba(${peakAccent.rgb}, ${isLight ? 0.26 : (isSynth ? 0.52 : 0.42)})`;
+        ctx.shadowBlur = isSynth ? 12 : 9;
         ctx.shadowOffsetY = -1;
 
         ctx.beginPath();

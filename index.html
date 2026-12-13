@@ -18,12 +18,32 @@
     :root {
       --accent: #5da9b8;
       --accent-rgb: 93, 169, 184;
+      --bg-outer: #0e1014;
       --bg-base: #14171c;
+      --bg-subheader: #161a20;
+      --bg-drawer: #171b21;
       --bg-surface: #1b1f26;
+      --bg-card: #1b2027;
       --bg-elevated: #232830;
-      --border-subtle: rgba(255, 255, 255, 0.07);
+      --border-subtle: rgba(255, 255, 255, 0.06);
+      --border-strong: rgba(255, 255, 255, 0.12);
       --text-primary: #f1f5f9;
       --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+    }
+
+    html.light {
+      --bg-outer: #e4e9ef;
+      --bg-base: #f4f7fa;
+      --bg-subheader: #edf1f6;
+      --bg-drawer: #ffffff;
+      --bg-surface: #ffffff;
+      --bg-card: #ffffff;
+      --bg-elevated: #e8edf3;
+      --border-subtle: rgba(15, 23, 42, 0.08);
+      --border-strong: rgba(15, 23, 42, 0.16);
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
       --text-muted: #64748b;
     }
 
@@ -65,15 +85,117 @@
     .accent-soft-border { border-color: rgba(var(--accent-rgb), 0.34); }
 
     .drawer-sheet {
-      background: #171b21;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.45);
+      background: var(--bg-drawer);
+      border-top: 1px solid var(--border-subtle);
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.35);
       will-change: transform;
     }
 
+    html.light .drawer-sheet {
+      box-shadow: 0 -8px 26px rgba(15, 23, 42, 0.10);
+    }
+
     .drawer-sheet.drawer-open-highlight {
-      border-top: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow: 0 -12px 34px rgba(0, 0, 0, 0.58);
+      border-top: 1px solid rgba(var(--accent-rgb), 0.45);
+      box-shadow: 0 -12px 34px rgba(0, 0, 0, 0.48);
+    }
+
+    html.light .drawer-sheet.drawer-open-highlight {
+      box-shadow: 0 -10px 28px rgba(15, 23, 42, 0.14);
+    }
+
+    /* OLED Grayscale Theme Overrides (Dark Mode) */
+    html.dark.oled-mode body,
+    html.dark.oled-mode #appShell,
+    html.dark.oled-mode #topAppHeader,
+    html.dark.oled-mode #canvasContainer,
+    html.dark.oled-mode #settingsPanel {
+      background-color: #000000 !important;
+    }
+    html.dark.oled-mode section.bg-\[\#161a20\],
+    html.dark.oled-mode #drawerTopHandle,
+    html.dark.oled-mode .drawer-sheet {
+      background-color: #07080a !important;
+    }
+    html.dark.oled-mode .bg-\[\#1b1f26\],
+    html.dark.oled-mode .bg-\[\#1b2027\],
+    html.dark.oled-mode .bg-\[\#1e232b\],
+    html.dark.oled-mode .bg-\[\#222730\] {
+      background-color: #0d0f12 !important;
+    }
+    html.dark.oled-mode .bg-\[\#20252d\],
+    html.dark.oled-mode .bg-\[\#232830\] {
+      background-color: #14171c !important;
+    }
+
+    /* Light Mode Surface & Text Overrides */
+    html.light body { background-color: var(--bg-outer); }
+    html.light #appShell,
+    html.light #topAppHeader,
+    html.light #canvasContainer,
+    html.light #settingsPanel {
+      background-color: var(--bg-base) !important;
+      border-color: var(--border-subtle) !important;
+    }
+    html.light section.bg-\[\#161a20\] {
+      background-color: var(--bg-subheader) !important;
+      border-color: var(--border-subtle) !important;
+    }
+    html.light #drawerTopHandle {
+      background-color: var(--bg-drawer) !important;
+      border-color: var(--border-subtle) !important;
+    }
+    html.light .bg-\[\#1b1f26\],
+    html.light .bg-\[\#1b2027\],
+    html.light .bg-\[\#1e232b\],
+    html.light .bg-\[\#222730\] {
+      background-color: var(--bg-surface) !important;
+      border-color: var(--border-subtle) !important;
+    }
+    html.light .bg-\[\#20252d\],
+    html.light .bg-\[\#232830\],
+    html.light .hover\:bg-\[\#222831\]:hover,
+    html.light .hover\:bg-\[\#232830\]:hover,
+    html.light .hover\:bg-\[\#282e38\]:hover {
+      background-color: var(--bg-elevated) !important;
+      border-color: var(--border-subtle) !important;
+    }
+    html.light .text-\[\#f1f5f9\],
+    html.light .text-\[\#e2e8f0\],
+    html.light .text-white,
+    html.light .hover\:text-white:hover,
+    html.light .hover\:text-\[\#f1f5f9\]:hover {
+      color: var(--text-primary) !important;
+    }
+    html.light .text-\[\#cbd5e1\],
+    html.light .text-\[\#94a3b8\] {
+      color: var(--text-secondary) !important;
+    }
+    html.light .border-white\/\[0\.04\],
+    html.light .border-white\/\[0\.06\],
+    html.light .border-white\/\[0\.07\],
+    html.light .border-white\/\[0\.08\],
+    html.light .border-white\/\[0\.1\],
+    html.light .border-white\/\[0\.12\] {
+      border-color: var(--border-subtle) !important;
+    }
+    html.light .bg-white\/\[0\.16\] {
+      background-color: rgba(15, 23, 42, 0.2) !important;
+    }
+    html.light .bg-white\/\[0\.08\] {
+      background-color: rgba(15, 23, 42, 0.08) !important;
+    }
+    html.light .border-white\/\[0\.34\] {
+      border-color: rgba(15, 23, 42, 0.32) !important;
+    }
+    html.light #statusToast {
+      background-color: rgba(255, 255, 255, 0.96) !important;
+      color: #0f172a !important;
+      border-color: rgba(15, 23, 42, 0.12) !important;
+    }
+    html.light .text-amber-300,
+    html.light .text-amber-300\/90 {
+      color: #b45309 !important;
     }
 
     .drawer-animating {
@@ -380,6 +502,24 @@
         </div>
       </div>
 
+      <!-- Appearance Theme (Dark / Light) -->
+      <div class="bg-[#1b1f26] rounded-2xl p-3.5 border border-white/[0.06] space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wider text-[#94a3b8]">Appearance</span>
+          <span id="activeThemeLabel" class="text-[11px] text-[#64748b]">Dark</span>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <button id="themeDarkBtn" type="button"
+            class="py-2.5 px-3 rounded-xl border text-xs font-semibold transition text-center">
+            Dark Mode
+          </button>
+          <button id="themeLightBtn" type="button"
+            class="py-2.5 px-3 rounded-xl border text-xs font-semibold transition text-center">
+            Light Mode
+          </button>
+        </div>
+      </div>
+
       <!-- Single Copy App Code Action -->
       <div class="pt-1 pb-4">
         <button id="copyIndexBtn" type="button"
@@ -436,7 +576,6 @@
         datumOffset: 0.0,
         ampScale: 1.0,
         phaseLagHours: 0.0,
-        // Astoria MLLW annual peak high ~10.3-10.7 ft; King Tides >= 9.9 ft during perigean spring alignment
         kingHighThreshold: 9.9,
         notableHighThreshold: 9.3,
         notableLowThreshold: -1.3
@@ -452,7 +591,6 @@
         datumOffset: 0.15,
         ampScale: 1.02,
         phaseLagHours: -0.55,
-        // Seaside MLLW annual peak high ~10.5-11.0 ft; King Tides >= 10.1 ft
         kingHighThreshold: 10.1,
         notableHighThreshold: 9.4,
         notableLowThreshold: -1.4
@@ -483,7 +621,6 @@
         datumOffset: -0.55,
         ampScale: 0.90,
         phaseLagHours: 0.50,
-        // Nehalem/Wheeler MLLW annual peak high ~9.2-9.6 ft; King Tides >= 8.9 ft
         kingHighThreshold: 8.9,
         notableHighThreshold: 8.3,
         notableLowThreshold: -1.2
@@ -498,7 +635,6 @@
         datumOffset: 0.0,
         ampScale: 1.0,
         phaseLagHours: 0.0,
-        // Garibaldi MLLW annual peak high ~10.2-10.6 ft; King Tides >= 9.8 ft
         kingHighThreshold: 9.8,
         notableHighThreshold: 9.2,
         notableLowThreshold: -1.3
@@ -511,6 +647,7 @@
     };
 
     const PALETTES = [
+      { id: 'oled', name: 'OLED Grayscale', hex: '#e2e8f0', rgb: '226, 232, 240', lightHex: '#334155', lightRgb: '51, 65, 85' },
       { id: 'storm', name: 'Storm Slate', hex: '#4a6fa5', rgb: '74, 111, 165' },
       { id: 'indigo', name: 'Deep Tide', hex: '#5878c8', rgb: '88, 120, 200' },
       { id: 'cobalt', name: 'Pelagic', hex: '#4ea1d3', rgb: '78, 161, 211' },
@@ -539,6 +676,7 @@
       stationId: resolveValidStationId(safeStorage.get('nct_station', '9437908')),
       defaultStationId: resolveValidStationId(safeStorage.get('nct_default_station', '9437908')),
       paletteId: safeStorage.get('nct_palette', 'cyan'),
+      themeMode: safeStorage.get('nct_theme', 'dark'),
       transitionMode: safeStorage.get('nct_transition', 'morph'),
       dayOffset: 0,
       calYear: 2026,
@@ -561,7 +699,11 @@
     }
 
     function getPalette() {
-      return PALETTES.find(p => p.id === state.paletteId) || PALETTES[3];
+      const base = PALETTES.find(p => p.id === state.paletteId) || PALETTES[4];
+      if (state.themeMode === 'light' && base.lightHex) {
+        return { ...base, hex: base.lightHex, rgb: base.lightRgb };
+      }
+      return base;
     }
 
     function getContrastTextColor(hex) {
@@ -1072,19 +1214,79 @@
     // =========================================================================
     // 7. UI UPDATES & TOP/BOTTOM DRAWER BINDINGS
     // =========================================================================
-    function applyPalette(paletteId) {
-      state.paletteId = paletteId;
-      safeStorage.set('nct_palette', paletteId);
+    function syncAccentCssVars() {
       const p = getPalette();
       document.documentElement.style.setProperty('--accent', p.hex);
       document.documentElement.style.setProperty('--accent-rgb', p.rgb);
+      document.documentElement.classList.toggle('oled-mode', p.id === 'oled');
+    }
+
+    function applyPalette(paletteId) {
+      state.paletteId = paletteId;
+      safeStorage.set('nct_palette', paletteId);
+      syncAccentCssVars();
       updatePaletteSliderUI();
       updateAllUI();
     }
 
+    function applyTheme(mode) {
+      state.themeMode = mode === 'light' ? 'light' : 'dark';
+      safeStorage.set('nct_theme', state.themeMode);
+      const isLight = state.themeMode === 'light';
+      document.documentElement.classList.toggle('light', isLight);
+      document.documentElement.classList.toggle('dark', !isLight);
+      syncAccentCssVars();
+      const themeMeta = document.querySelector('meta[name="theme-color"]');
+      if (themeMeta) {
+        themeMeta.setAttribute('content', isLight ? '#f4f7fa' : (state.paletteId === 'oled' ? '#000000' : '#14171c'));
+      }
+      updatePaletteSliderUI();
+      renderSettings();
+      updateAllUI();
+    }
+
+    function adjustHexSaturationAndLightness(hex, satDelta = 0.14, lightDelta = 0.08) {
+      const clean = hex.replace('#', '');
+      let r = parseInt(clean.substring(0, 2), 16) / 255;
+      let g = parseInt(clean.substring(2, 4), 16) / 255;
+      let b = parseInt(clean.substring(4, 6), 16) / 255;
+      const max = Math.max(r, g, b), min = Math.min(r, g, b);
+      let h = 0, s = 0, l = (max + min) / 2;
+      if (max !== min) {
+        const d = max - min;
+        s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+        switch (max) {
+          case r: h = (g - b) / d + (g < b ? 6 : 0); break;
+          case g: h = (b - r) / d + 2; break;
+          case b: h = (r - g) / d + 4; break;
+        }
+        h /= 6;
+      }
+      s = Math.max(0, Math.min(1, s + satDelta));
+      l = Math.max(0.18, Math.min(0.84, l + lightDelta));
+      const hue2rgb = (p, q, t) => {
+        if (t < 0) t += 1;
+        if (t > 1) t -= 1;
+        if (t < 1 / 6) return p + (q - p) * 6 * t;
+        if (t < 1 / 2) return q;
+        if (t < 2 / 3) return p + (q - p) * (2 / 3 - t) * 6;
+        return p;
+      };
+      const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
+      const p = 2 * l - q;
+      const rr = Math.round(hue2rgb(p, q, h + 1 / 3) * 255);
+      const gg = Math.round(hue2rgb(p, q, h) * 255);
+      const bb = Math.round(hue2rgb(p, q, h - 1 / 3) * 255);
+      return {
+        hex: `#${[rr, gg, bb].map(v => v.toString(16).padStart(2, '0')).join('')}`,
+        rgb: `${rr}, ${gg}, ${bb}`
+      };
+    }
+
     function updatePaletteSliderUI() {
       const idx = Math.max(0, PALETTES.findIndex(p => p.id === state.paletteId));
-      const p = PALETTES[idx];
+      const rawP = PALETTES[idx];
+      const activeP = getPalette();
       const pct = (idx / (PALETTES.length - 1)) * 100;
 
       const labelEl = document.getElementById('activePaletteLabel');
@@ -1092,20 +1294,24 @@
       const gradEl = document.getElementById('paletteGradientLine');
       const ticksEl = document.getElementById('paletteTickMarks');
 
-      if (labelEl) labelEl.textContent = p.name;
+      if (labelEl) labelEl.textContent = rawP.name;
       if (pinEl) {
         pinEl.style.left = `calc(${pct}% + ${(50 - pct) * 0.16}px)`;
-        pinEl.style.backgroundColor = p.hex;
+        pinEl.style.backgroundColor = activeP.hex;
       }
       if (gradEl) {
-        const stops = PALETTES.map((pal, i) => `${pal.hex} ${(i / (PALETTES.length - 1)) * 100}%`).join(', ');
+        const stops = PALETTES.map((pal, i) => {
+          const stopHex = (state.themeMode === 'light' && pal.lightHex) ? pal.lightHex : pal.hex;
+          return `${stopHex} ${(i / (PALETTES.length - 1)) * 100}%`;
+        }).join(', ');
         gradEl.style.background = `linear-gradient(90deg, ${stops})`;
         gradEl.style.opacity = '0.68';
       }
       if (ticksEl) {
         ticksEl.innerHTML = PALETTES.map((pal, i) => {
           const active = i === idx;
-          return `<span class="w-1.5 h-1.5 rounded-full transition-transform ${active ? 'scale-0' : 'scale-100'}" style="background-color:${pal.hex}; opacity:0.9;"></span>`;
+          const tickHex = (state.themeMode === 'light' && pal.lightHex) ? pal.lightHex : pal.hex;
+          return `<span class="w-1.5 h-1.5 rounded-full transition-transform ${active ? 'scale-0' : 'scale-100'}" style="background-color:${tickHex}; opacity:0.9;"></span>`;
         }).join('');
       }
     }
@@ -1198,6 +1404,7 @@
         </div>`;
       }).join('') : `<div class="text-[11px] text-[#64748b]">No high tide</div>`;
 
+      syncDrawerSummaryHighlight();
       renderCalendarAndEvents();
       renderGraph();
     }
@@ -1231,6 +1438,7 @@
       if (!canvasWidth || !canvasHeight) return;
       const station = getStation();
       const palette = getPalette();
+      const isLight = state.themeMode === 'light';
       const dataset = state.stationCache[station.id];
       const today = getPacificTodayParts();
       const baseCivil = today.civilDays + state.dayOffset;
@@ -1252,7 +1460,7 @@
       const isSlideMode = state.transitionMode === 'slide';
       const slideShiftPx = isSlideMode ? state.dragProgress * canvasWidth : 0;
 
-      // 1. Full-Bleed Daylight Shading Strip
+      // 1. Full-Bleed Daylight Shading Strip (Daylight always lighter than Nighttime)
       const daylightCenterDay = (state.activeDragMode === 'day' || state.animatingRelease)
         ? state.continuousDayPos
         : state.dayOffset;
@@ -1260,16 +1468,38 @@
       const minDayIdx = Math.floor(daylightCenterDay) - 1;
       const maxDayIdx = Math.ceil(daylightCenterDay) + 1;
 
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.036)';
-      for (let dIdx = minDayIdx; dIdx <= maxDayIdx; dIdx++) {
-        const dl = getDaylightHours(today.civilDays + dIdx, station.lat);
-        const dayOffsetFromCenter = dIdx - daylightCenterDay;
-        const x1 = (dayOffsetFromCenter + dl.sunrise / 24) * canvasWidth;
-        const x2 = (dayOffsetFromCenter + dl.sunset / 24) * canvasWidth;
-        const drawX1 = Math.max(0, x1);
-        const drawX2 = Math.min(canvasWidth, x2);
-        if (drawX2 > drawX1) {
-          ctx.fillRect(drawX1, 0, drawX2 - drawX1, visibleGraphBottom);
+      if (isLight) {
+        // In Light Mode, fill the entire plot with subtle dusk/night shading,
+        // then punch out brighter daylight bands so daytime is clearly lighter than night.
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.065)';
+        ctx.fillRect(0, 0, canvasWidth, visibleGraphBottom);
+
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.78)';
+        for (let dIdx = minDayIdx; dIdx <= maxDayIdx; dIdx++) {
+          const dl = getDaylightHours(today.civilDays + dIdx, station.lat);
+          const dayOffsetFromCenter = dIdx - daylightCenterDay;
+          const x1 = (dayOffsetFromCenter + dl.sunrise / 24) * canvasWidth;
+          const x2 = (dayOffsetFromCenter + dl.sunset / 24) * canvasWidth;
+          const drawX1 = Math.max(0, x1);
+          const drawX2 = Math.min(canvasWidth, x2);
+          if (drawX2 > drawX1) {
+            ctx.fillRect(drawX1, 0, drawX2 - drawX1, visibleGraphBottom);
+          }
+        }
+      } else {
+        ctx.fillStyle = state.paletteId === 'oled'
+          ? 'rgba(255, 255, 255, 0.048)'
+          : 'rgba(255, 255, 255, 0.036)';
+        for (let dIdx = minDayIdx; dIdx <= maxDayIdx; dIdx++) {
+          const dl = getDaylightHours(today.civilDays + dIdx, station.lat);
+          const dayOffsetFromCenter = dIdx - daylightCenterDay;
+          const x1 = (dayOffsetFromCenter + dl.sunrise / 24) * canvasWidth;
+          const x2 = (dayOffsetFromCenter + dl.sunset / 24) * canvasWidth;
+          const drawX1 = Math.max(0, x1);
+          const drawX2 = Math.min(canvasWidth, x2);
+          if (drawX2 > drawX1) {
+            ctx.fillRect(drawX1, 0, drawX2 - drawX1, visibleGraphBottom);
+          }
         }
       }
 
@@ -1284,15 +1514,17 @@
         ctx.beginPath();
         ctx.moveTo(0, y);
         ctx.lineTo(canvasWidth, y);
-        ctx.strokeStyle = ft === 0 ? 'rgba(255, 255, 255, 0.14)' : 'rgba(255, 255, 255, 0.05)';
+        ctx.strokeStyle = ft === 0
+          ? (isLight ? 'rgba(15, 23, 42, 0.18)' : 'rgba(255, 255, 255, 0.14)')
+          : (isLight ? 'rgba(15, 23, 42, 0.07)' : 'rgba(255, 255, 255, 0.05)');
         ctx.lineWidth = 1;
         ctx.stroke();
 
-        ctx.fillStyle = ft === 0 ? '#94a3b8' : '#64748b';
+        ctx.fillStyle = ft === 0 ? (isLight ? '#334155' : '#94a3b8') : '#64748b';
         ctx.fillText(`${ft} ft`, 12, y - 4);
       });
 
-      // 3. Edge-to-Edge Tide Waveform Curve & Gradient Fill
+      // 3. Edge-to-Edge Tide Waveform Curve & Subtle Peak-Height Saturation/Lightness Bloom
       const morphBlend = !isSlideMode ? -state.dragProgress : 0;
       const morphFromDay = baseCivil + (morphBlend >= 0 ? Math.floor(morphBlend) : Math.ceil(morphBlend));
       const morphToDay = morphFromDay + (morphBlend >= 0 ? 1 : -1);
@@ -1307,6 +1539,8 @@
       const startHour = isSlideMode ? -24 : -1.5;
       const endHour = isSlideMode ? 48 : 25.5;
       const pts = [];
+      let minWaveY = plotBottom;
+      let maxWaveY = plotTop;
 
       for (let i = 0; i <= steps; i++) {
         const hr = startHour + ((endHour - startHour) * i) / steps;
@@ -1320,13 +1554,23 @@
         }
         const x = xForHour(hr) + slideShiftPx;
         const y = yForFt(ft);
+        if (y < minWaveY) minWaveY = y;
+        if (y > maxWaveY) maxWaveY = y;
         pts.push({ x, y });
       }
 
       if (pts.length > 1) {
-        const areaGrad = ctx.createLinearGradient(0, plotTop, 0, visibleGraphBottom);
-        areaGrad.addColorStop(0, `rgba(${palette.rgb}, 0.24)`);
-        areaGrad.addColorStop(0.85, `rgba(${palette.rgb}, 0.04)`);
+        const peakAccent = adjustHexSaturationAndLightness(
+          palette.hex,
+          isLight ? 0.16 : 0.18,
+          isLight ? -0.04 : 0.11
+        );
+        const spanBottom = Math.max(minWaveY + 40, maxWaveY);
+
+        const areaGrad = ctx.createLinearGradient(0, minWaveY, 0, visibleGraphBottom);
+        areaGrad.addColorStop(0, `rgba(${peakAccent.rgb}, ${isLight ? 0.28 : 0.32})`);
+        areaGrad.addColorStop(0.32, `rgba(${palette.rgb}, ${isLight ? 0.18 : 0.21})`);
+        areaGrad.addColorStop(0.85, `rgba(${palette.rgb}, 0.03)`);
         areaGrad.addColorStop(1, `rgba(${palette.rgb}, 0.0)`);
 
         ctx.beginPath();
@@ -1337,16 +1581,27 @@
         ctx.fillStyle = areaGrad;
         ctx.fill();
 
+        const strokeGrad = ctx.createLinearGradient(0, minWaveY, 0, spanBottom);
+        strokeGrad.addColorStop(0, peakAccent.hex);
+        strokeGrad.addColorStop(0.35, palette.hex);
+        strokeGrad.addColorStop(1, palette.hex);
+
+        ctx.save();
+        ctx.shadowColor = `rgba(${peakAccent.rgb}, ${isLight ? 0.26 : 0.42})`;
+        ctx.shadowBlur = 9;
+        ctx.shadowOffsetY = -1;
+
         ctx.beginPath();
         ctx.moveTo(pts[0].x, pts[0].y);
         for (let i = 1; i < pts.length; i++) {
           ctx.lineTo(pts[i].x, pts[i].y);
         }
-        ctx.strokeStyle = palette.hex;
-        ctx.lineWidth = 2.4;
+        ctx.strokeStyle = strokeGrad;
+        ctx.lineWidth = 2.45;
         ctx.lineJoin = 'round';
         ctx.lineCap = 'round';
         ctx.stroke();
+        ctx.restore();
       }
       ctx.restore();
 
@@ -1366,7 +1621,7 @@
       ctx.textBaseline = 'middle';
       axisMarks.forEach(m => {
         const x = xForHour(m.hr);
-        ctx.fillStyle = m.hr === 12 ? '#94a3b8' : '#64748b';
+        ctx.fillStyle = m.hr === 12 ? (isLight ? '#334155' : '#94a3b8') : '#64748b';
         ctx.fillText(m.label, x, hourStripTop + 11);
       });
 
@@ -1384,7 +1639,7 @@
         ctx.setLineDash([2.5, 4.5]);
         ctx.moveTo(realX, 12);
         ctx.lineTo(realX, visibleGraphBottom - 22);
-        ctx.strokeStyle = 'rgba(148, 163, 184, 0.35)';
+        ctx.strokeStyle = isLight ? 'rgba(71, 85, 105, 0.35)' : 'rgba(148, 163, 184, 0.35)';
         ctx.lineWidth = 1.25;
         ctx.stroke();
         ctx.restore();
@@ -1412,10 +1667,10 @@
         ctx.beginPath();
         if (!isToday) {
           ctx.setLineDash([3, 4]);
-          ctx.strokeStyle = 'rgba(148, 163, 184, 0.65)';
+          ctx.strokeStyle = isLight ? 'rgba(71, 85, 105, 0.6)' : 'rgba(148, 163, 184, 0.65)';
           ctx.lineWidth = 1.4;
         } else {
-          ctx.strokeStyle = `rgba(${palette.rgb}, 0.68)`;
+          ctx.strokeStyle = `rgba(${palette.rgb}, 0.72)`;
           ctx.lineWidth = 1.4;
         }
         ctx.moveTo(markerX, 14);
@@ -1425,10 +1680,10 @@
 
         ctx.beginPath();
         ctx.arc(markerX, markerY, 4.5, 0, Math.PI * 2);
-        ctx.fillStyle = '#14171c';
+        ctx.fillStyle = isLight ? '#f4f7fa' : '#14171c';
         ctx.fill();
         ctx.lineWidth = 2.2;
-        ctx.strokeStyle = isToday ? palette.hex : '#94a3b8';
+        ctx.strokeStyle = isToday ? palette.hex : (isLight ? '#475569' : '#94a3b8');
         ctx.stroke();
 
         const showTimeInPill = state.hasCustomScrub || isScrubbing || !isToday;
@@ -1445,15 +1700,15 @@
 
         ctx.beginPath();
         roundRectPath(ctx, pillX, pillY, pillW, pillH, 12);
-        ctx.fillStyle = isToday ? palette.hex : '#262c36';
+        ctx.fillStyle = isToday ? palette.hex : (isLight ? '#ffffff' : '#262c36');
         ctx.fill();
         if (!isToday) {
-          ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+          ctx.strokeStyle = isLight ? 'rgba(15, 23, 42, 0.14)' : 'rgba(255, 255, 255, 0.14)';
           ctx.lineWidth = 1;
           ctx.stroke();
         }
 
-        ctx.fillStyle = isToday ? getContrastTextColor(palette.hex) : '#f1f5f9';
+        ctx.fillStyle = isToday ? getContrastTextColor(palette.hex) : (isLight ? '#0f172a' : '#f1f5f9');
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillText(pillText, pillX + pillW / 2, pillY + pillH / 2 + 0.5);
@@ -1646,6 +1901,22 @@
       return Math.max(0, sheetH - handleH);
     }
 
+    function viewedDayHasTideEvent() {
+      const station = getStation();
+      const viewedCivil = getPacificTodayParts().civilDays + state.dayOffset;
+      const summary = getDaySummary(station, viewedCivil);
+      return Boolean(summary.isKingDay || summary.isNotableDay);
+    }
+
+    function syncDrawerSummaryHighlight(forceOpenState = null) {
+      const open = forceOpenState !== null ? forceOpenState : state.isDrawerOpen;
+      if (open && viewedDayHasTideEvent()) {
+        tidesSummaryCard.classList.add('accent-soft-bg', 'accent-soft-border');
+      } else {
+        tidesSummaryCard.classList.remove('accent-soft-bg', 'accent-soft-border');
+      }
+    }
+
     function setDrawerPosition(open, animate = true) {
       state.isDrawerOpen = open;
       if (animate) {
@@ -1657,7 +1928,7 @@
       if (open) {
         bottomDrawer.style.transform = 'translate(-50%, 0px)';
         bottomDrawer.classList.add('drawer-open-highlight');
-        tidesSummaryCard.classList.remove('accent-soft-bg', 'accent-soft-border');
+        syncDrawerSummaryHighlight(true);
         drawerBackdrop.classList.remove('opacity-0', 'pointer-events-none');
         drawerBackdrop.classList.add('opacity-100');
         renderCalendarAndEvents();
@@ -1665,7 +1936,7 @@
         const closedY = getClosedDrawerOffset();
         bottomDrawer.style.transform = `translate(-50%, ${closedY}px)`;
         bottomDrawer.classList.remove('drawer-open-highlight');
-        tidesSummaryCard.classList.remove('accent-soft-bg', 'accent-soft-border');
+        syncDrawerSummaryHighlight(false);
         drawerBackdrop.classList.add('opacity-0', 'pointer-events-none');
         drawerBackdrop.classList.remove('opacity-100');
       }
@@ -1696,8 +1967,10 @@
       drawerBackdrop.style.opacity = String(openRatio);
       if (openRatio > 0.15) {
         bottomDrawer.classList.add('drawer-open-highlight');
+        syncDrawerSummaryHighlight(true);
       } else {
         bottomDrawer.classList.remove('drawer-open-highlight');
+        syncDrawerSummaryHighlight(false);
       }
     }, { passive: true });
 
@@ -2033,6 +2306,15 @@
       const inactiveCls = 'bg-[#232830] border-white/[0.06] text-[#94a3b8]';
       morphBtn.className = `py-2.5 px-3 rounded-xl border text-xs font-semibold transition text-center ${state.transitionMode === 'morph' ? activeCls : inactiveCls}`;
       slideBtn.className = `py-2.5 px-3 rounded-xl border text-xs font-semibold transition text-center ${state.transitionMode === 'slide' ? activeCls : inactiveCls}`;
+
+      const darkBtn = document.getElementById('themeDarkBtn');
+      const lightBtn = document.getElementById('themeLightBtn');
+      const themeLabel = document.getElementById('activeThemeLabel');
+      if (darkBtn && lightBtn) {
+        darkBtn.className = `py-2.5 px-3 rounded-xl border text-xs font-semibold transition text-center ${state.themeMode === 'dark' ? activeCls : inactiveCls}`;
+        lightBtn.className = `py-2.5 px-3 rounded-xl border text-xs font-semibold transition text-center ${state.themeMode === 'light' ? activeCls : inactiveCls}`;
+      }
+      if (themeLabel) themeLabel.textContent = state.themeMode === 'light' ? 'Light' : 'Dark';
     }
 
     function toggleSettings(force) {
@@ -2206,6 +2488,9 @@
         renderGraph();
       });
 
+      document.getElementById('themeDarkBtn').addEventListener('click', () => applyTheme('dark'));
+      document.getElementById('themeLightBtn').addEventListener('click', () => applyTheme('light'));
+
       document.getElementById('copyIndexBtn').addEventListener('click', () => {
         const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
         copyTextToClipboard(fullHtml, 'App code');
@@ -2215,6 +2500,7 @@
       state.calYear = today.year;
       state.calMonth = today.month;
 
+      applyTheme(state.themeMode);
       applyPalette(state.paletteId);
       setDrawerPosition(false, false);
       resizeCanvas();

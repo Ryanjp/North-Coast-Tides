@@ -1,17 +1,17 @@
 {
-  "name": "North Coast Tides",
-  "short_name": "Tides",
-  "start_url": "/North-Coast-Tides/",
-  "scope": "/North-Coast-Tides/",
-  "display": "standalone",
-  "background_color": "#14171c",
-  "theme_color": "#14171c",
-  "icons": [
-    {
-      "src": "https://ryanjp.github.io/North-Coast-Tides/icon.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    }
-  ]
+"name": "North Coast Tides",
+"short_name": "Tides",
+"start_url": "/North-Coast-Tides/",
+"scope": "/North-Coast-Tides/",
+"display": "standalone",
+"background_color": "#14171c",
+"theme_color": "#14171c",
+"icons": [
+{
+"src": "https://ryanjp.github.io/North-Coast-Tides/icon.png?v=2",
+"sizes": "512x512",
+"type": "image/png",
+"purpose": "any"
+}
+]
 }

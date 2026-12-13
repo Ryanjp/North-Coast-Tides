@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="dark" style="--accent: #7da88b; --accent-rgb: 125, 168, 139;"><head><script>(function(){
+<html lang="en" class="dark" style="--accent: #5da9b8; --accent-rgb: 93, 169, 184;"><head><script>(function(){
 function slug(s){
   try{return s.trim().toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu,'').replace(/\s+/g,'-');}
   catch(e){return s.trim().toLowerCase().replace(/[^a-z0-9\s_-]/g,'').replace(/\s+/g,'-');}
@@ -112,8 +112,8 @@ document.addEventListener('click',function(event){
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <style>
     :root {
-      --accent: #7da88b;
-      --accent-rgb: 125, 168, 139;
+      --accent: #5da9b8;
+      --accent-rgb: 93, 169, 184;
     }
 
     * {
@@ -153,10 +153,14 @@ document.addEventListener('click',function(event){
     }
 
     .drawer-sheet {
-      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
       will-change: transform;
-      border-top: 1.5px solid rgba(var(--accent-rgb), 0.72);
-      box-shadow: 0 -12px 36px rgba(0, 0, 0, 0.65), 0 -1px 16px rgba(var(--accent-rgb), 0.22);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .drawer-sheet.drawer-open {
+      border-top: 1.5px solid rgba(var(--accent-rgb), 0.78);
+      box-shadow: 0 -12px 36px rgba(0, 0, 0, 0.68), 0 -1px 16px rgba(var(--accent-rgb), 0.24);
     }
 
     .drawer-sheet.dragging {
@@ -222,7 +226,7 @@ document.addEventListener('click',function(event){
       padding-right: 1.85rem;
     }
   </style>
-<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.relative{position:relative}.inset-0{inset:0px}.inset-x-0{left:0px;right:0px}.bottom-0{bottom:0px}.z-20{z-index:20}.z-30{z-index:30}.z-50{z-index:50}.z-\[60\]{z-index:60}.mx-auto{margin-left:auto;margin-right:auto}.my-1{margin-top:0.25rem;margin-bottom:0.25rem}.my-0\.5{margin-top:0.125rem;margin-bottom:0.125rem}.mb-1{margin-bottom:0.25rem}.mb-2{margin-bottom:0.5rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-3{margin-top:0.75rem}.ml-2{margin-left:0.5rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-1{height:0.25rem}.h-1\.5{height:0.375rem}.h-10{height:2.5rem}.h-2\.5{height:0.625rem}.h-3{height:0.75rem}.h-3\.5{height:0.875rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-7{height:1.75rem}.h-8{height:2rem}.h-\[84\%\]{height:84%}.h-full{height:100%}.h-2{height:0.5rem}.max-h-\[740px\]{max-height:740px}.max-h-\[76vh\]{max-height:76vh}.max-h-\[82vh\]{max-height:82vh}.max-h-\[88vh\]{max-height:88vh}.min-h-\[240px\]{min-height:240px}.w-10{width:2.5rem}.w-11{width:2.75rem}.w-2\.5{width:0.625rem}.w-3{width:0.75rem}.w-3\.5{width:0.875rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-7{width:1.75rem}.w-8{width:2rem}.w-full{width:100%}.w-px{width:1px}.w-1\.5{width:0.375rem}.min-w-0{min-width:0px}.max-w-\[360px\]{max-width:360px}.max-w-\[400px\]{max-width:400px}.max-w-\[440px\]{max-width:440px}.max-w-\[72px\]{max-width:72px}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.translate-y-full{--tw-translate-y:100%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-grab{cursor:grab}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;user-select:none}.select-all{-webkit-user-select:all;user-select:all}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.grid-cols-5{grid-template-columns:repeat(5, minmax(0, 1fr))}.grid-cols-7{grid-template-columns:repeat(7, minmax(0, 1fr))}.grid-cols-\[1fr_auto_1fr\]{grid-template-columns:1fr auto 1fr}.grid-cols-\[72px_1fr_72px\]{grid-template-columns:72px 1fr 72px}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.items-stretch{align-items:stretch}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-x-3\.5{column-gap:0.875rem}.gap-y-1\.5{row-gap:0.375rem}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.375rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.whitespace-nowrap{white-space:nowrap}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.rounded-t-3xl{border-top-left-radius:1.5rem;border-top-right-radius:1.5rem}.rounded-t-\[26px\]{border-top-left-radius:26px;border-top-right-radius:26px}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-r{border-right-width:1px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-\[\#64748b\]{--tw-border-opacity:1;border-color:rgb(100 116 139 / var(--tw-border-opacity, 1))}.border-\[\#cbd5e1\]{--tw-border-opacity:1;border-color:rgb(203 213 225 / var(--tw-border-opacity, 1))}.border-\[rgba\(var\(--accent-rgb\)\2c 0\.4\)\]{border-color:rgba(var(--accent-rgb),0.4)}.border-\[rgba\(var\(--accent-rgb\)\2c 0\.45\)\]{border-color:rgba(var(--accent-rgb),0.45)}.border-amber-400\/35{border-color:rgb(251 191 36 / 0.35)}.border-white\/\[0\.06\]{border-color:rgb(255 255 255 / 0.06)}.border-white\/\[0\.07\]{border-color:rgb(255 255 255 / 0.07)}.border-white\/\[0\.08\]{border-color:rgb(255 255 255 / 0.08)}.border-white\/\[0\.12\]{border-color:rgb(255 255 255 / 0.12)}.border-white\/\[0\.14\]{border-color:rgb(255 255 255 / 0.14)}.border-white\/\[0\.1\]{border-color:rgb(255 255 255 / 0.1)}.bg-\[\#0c0e12\]{--tw-bg-opacity:1;background-color:rgb(12 14 18 / var(--tw-bg-opacity, 1))}.bg-\[\#101318\]{--tw-bg-opacity:1;background-color:rgb(16 19 24 / var(--tw-bg-opacity, 1))}.bg-\[\#111317\]{--tw-bg-opacity:1;background-color:rgb(17 19 23 / var(--tw-bg-opacity, 1))}.bg-\[\#12151a\]{--tw-bg-opacity:1;background-color:rgb(18 21 26 / var(--tw-bg-opacity, 1))}.bg-\[\#14171c\]{--tw-bg-opacity:1;background-color:rgb(20 23 28 / var(--tw-bg-opacity, 1))}.bg-\[\#15181e\]{--tw-bg-opacity:1;background-color:rgb(21 24 30 / var(--tw-bg-opacity, 1))}.bg-\[\#171a20\]{--tw-bg-opacity:1;background-color:rgb(23 26 32 / var(--tw-bg-opacity, 1))}.bg-\[\#181b21\]\/60{background-color:rgb(24 27 33 / 0.6)}.bg-\[\#181c23\]{--tw-bg-opacity:1;background-color:rgb(24 28 35 / var(--tw-bg-opacity, 1))}.bg-\[\#191d24\]{--tw-bg-opacity:1;background-color:rgb(25 29 36 / var(--tw-bg-opacity, 1))}.bg-\[\#1d2129\]{--tw-bg-opacity:1;background-color:rgb(29 33 41 / var(--tw-bg-opacity, 1))}.bg-\[\#cbd5e1\]\/90{background-color:rgb(203 213 225 / 0.9)}.bg-\[rgba\(var\(--accent-rgb\)\2c 0\.15\)\]{background-color:rgba(var(--accent-rgb),0.15)}.bg-amber-500\/15{background-color:rgb(245 158 11 / 0.15)}.bg-black\/65{background-color:rgb(0 0 0 / 0.65)}.bg-black\/75{background-color:rgb(0 0 0 / 0.75)}.bg-black\/80{background-color:rgb(0 0 0 / 0.8)}.bg-white\/20{background-color:rgb(255 255 255 / 0.2)}.bg-white\/\[0\.04\]{background-color:rgb(255 255 255 / 0.04)}.bg-white\/\[0\.05\]{background-color:rgb(255 255 255 / 0.05)}.bg-\[\#e2e8f0\]{--tw-bg-opacity:1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.bg-white\/\[0\.02\]{background-color:rgb(255 255 255 / 0.02)}.p-2\.5{padding:0.625rem}.p-3{padding:0.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.px-0\.5{padding-left:0.125rem;padding-right:0.125rem}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-4{padding-left:1rem;padding-right:1rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.px-1{padding-left:0.25rem;padding-right:0.25rem}.pb-1\.5{padding-bottom:0.375rem}.pb-2\.5{padding-bottom:0.625rem}.pb-3{padding-bottom:0.75rem}.pb-4{padding-bottom:1rem}.pb-6{padding-bottom:1.5rem}.pb-7{padding-bottom:1.75rem}.pt-2\.5{padding-top:0.625rem}.pt-3{padding-top:0.75rem}.pt-3\.5{padding-top:0.875rem}.text-left{text-align:left}.text-center{text-align:center}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[15px\]{font-size:15px}.text-\[9px\]{font-size:9px}.text-base{font-size:1rem;line-height:1.5rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-semibold{font-weight:600}.font-medium{font-weight:500}.uppercase{text-transform:uppercase}.tabular-nums{--tw-numeric-spacing:tabular-nums;font-variant-numeric:var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction)}.leading-tight{line-height:1.25}.tracking-tight{letter-spacing:-0.025em}.tracking-wider{letter-spacing:0.05em}.text-\[\#0f172a\]{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.text-\[\#64748b\]{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-\[\#94a3b8\]{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-\[\#cbd5e1\]{--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.text-\[\#e2e8f0\]{--tw-text-opacity:1;color:rgb(226 232 240 / var(--tw-text-opacity, 1))}.text-\[\#f1f5f9\]{--tw-text-opacity:1;color:rgb(241 245 249 / var(--tw-text-opacity, 1))}.text-\[\#f8fafc\]{--tw-text-opacity:1;color:rgb(248 250 252 / var(--tw-text-opacity, 1))}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77 / var(--tw-text-opacity, 1))}.text-amber-300\/90{color:rgb(252 211 77 / 0.9)}.text-\[\#93c5fd\]{--tw-text-opacity:1;color:rgb(147 197 253 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.opacity-0{opacity:0}.opacity-90{opacity:0.9}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-200{transition-duration:200ms}.duration-300{transition-duration:300ms}.hover\:bg-\[rgba\(var\(--accent-rgb\)\2c 0\.22\)\]:hover{background-color:rgba(var(--accent-rgb),0.22)}.hover\:bg-\[rgba\(var\(--accent-rgb\)\2c 0\.24\)\]:hover{background-color:rgba(var(--accent-rgb),0.24)}.hover\:bg-white\/\[0\.07\]:hover{background-color:rgb(255 255 255 / 0.07)}.hover\:bg-white\/\[0\.08\]:hover{background-color:rgb(255 255 255 / 0.08)}.hover\:bg-white\/\[0\.09\]:hover{background-color:rgb(255 255 255 / 0.09)}.hover\:bg-white\/\[0\.1\]:hover{background-color:rgb(255 255 255 / 0.1)}.hover\:bg-white\/\[0\.06\]:hover{background-color:rgb(255 255 255 / 0.06)}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.hover\:opacity-85:hover{opacity:0.85}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.active\:scale-90:active{--tw-scale-x:.9;--tw-scale-y:.9;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.active\:cursor-grabbing:active{cursor:grabbing}@media (min-width: 640px){.sm\:h-\[94vh\]{height:94vh}.sm\:max-h-\[860px\]{max-height:860px}.sm\:items-center{align-items:center}.sm\:rounded-2xl{border-radius:1rem}.sm\:rounded-\[28px\]{border-radius:28px}.sm\:border{border-width:1px}.sm\:border-white\/\[0\.08\]{border-color:rgb(255 255 255 / 0.08)}}</style></head>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.relative{position:relative}.inset-0{inset:0px}.inset-x-0{left:0px;right:0px}.bottom-0{bottom:0px}.z-20{z-index:20}.z-30{z-index:30}.z-50{z-index:50}.z-\[60\]{z-index:60}.mx-auto{margin-left:auto;margin-right:auto}.my-1{margin-top:0.25rem;margin-bottom:0.25rem}.my-0\.5{margin-top:0.125rem;margin-bottom:0.125rem}.mb-1{margin-bottom:0.25rem}.mb-2{margin-bottom:0.5rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-3{margin-top:0.75rem}.ml-2{margin-left:0.5rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-1{height:0.25rem}.h-10{height:2.5rem}.h-2\.5{height:0.625rem}.h-3{height:0.75rem}.h-3\.5{height:0.875rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-7{height:1.75rem}.h-8{height:2rem}.h-\[88\%\]{height:88%}.h-full{height:100%}.h-1\.5{height:0.375rem}.h-2{height:0.5rem}.max-h-\[780px\]{max-height:780px}.max-h-\[82vh\]{max-height:82vh}.max-h-\[88vh\]{max-height:88vh}.min-h-\[240px\]{min-height:240px}.w-10{width:2.5rem}.w-2\.5{width:0.625rem}.w-3{width:0.75rem}.w-3\.5{width:0.875rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-7{width:1.75rem}.w-8{width:2rem}.w-9{width:2.25rem}.w-full{width:100%}.w-px{width:1px}.w-1\.5{width:0.375rem}.min-w-0{min-width:0px}.max-w-\[400px\]{max-width:400px}.max-w-\[440px\]{max-width:440px}.max-w-\[72px\]{max-width:72px}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.cursor-grab{cursor:grab}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;user-select:none}.select-all{-webkit-user-select:all;user-select:all}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.grid-cols-5{grid-template-columns:repeat(5, minmax(0, 1fr))}.grid-cols-7{grid-template-columns:repeat(7, minmax(0, 1fr))}.grid-cols-\[1fr_auto_1fr\]{grid-template-columns:1fr auto 1fr}.grid-cols-\[72px_1fr_72px\]{grid-template-columns:72px 1fr 72px}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.items-stretch{align-items:stretch}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-x-3\.5{column-gap:0.875rem}.gap-y-1\.5{row-gap:0.375rem}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.whitespace-nowrap{white-space:nowrap}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.rounded-t-3xl{border-top-left-radius:1.5rem;border-top-right-radius:1.5rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-r{border-right-width:1px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-\[\#64748b\]{--tw-border-opacity:1;border-color:rgb(100 116 139 / var(--tw-border-opacity, 1))}.border-\[\#cbd5e1\]{--tw-border-opacity:1;border-color:rgb(203 213 225 / var(--tw-border-opacity, 1))}.border-\[rgba\(var\(--accent-rgb\)\2c 0\.45\)\]{border-color:rgba(var(--accent-rgb),0.45)}.border-amber-400\/35{border-color:rgb(251 191 36 / 0.35)}.border-white\/\[0\.06\]{border-color:rgb(255 255 255 / 0.06)}.border-white\/\[0\.08\]{border-color:rgb(255 255 255 / 0.08)}.border-white\/\[0\.12\]{border-color:rgb(255 255 255 / 0.12)}.border-white\/\[0\.14\]{border-color:rgb(255 255 255 / 0.14)}.border-white\/\[0\.1\]{border-color:rgb(255 255 255 / 0.1)}.border-white\/\[0\.07\]{border-color:rgb(255 255 255 / 0.07)}.bg-\[\#0c0e12\]{--tw-bg-opacity:1;background-color:rgb(12 14 18 / var(--tw-bg-opacity, 1))}.bg-\[\#101318\]{--tw-bg-opacity:1;background-color:rgb(16 19 24 / var(--tw-bg-opacity, 1))}.bg-\[\#111317\]{--tw-bg-opacity:1;background-color:rgb(17 19 23 / var(--tw-bg-opacity, 1))}.bg-\[\#12151a\]{--tw-bg-opacity:1;background-color:rgb(18 21 26 / var(--tw-bg-opacity, 1))}.bg-\[\#14171c\]{--tw-bg-opacity:1;background-color:rgb(20 23 28 / var(--tw-bg-opacity, 1))}.bg-\[\#15181e\]{--tw-bg-opacity:1;background-color:rgb(21 24 30 / var(--tw-bg-opacity, 1))}.bg-\[\#171a20\]{--tw-bg-opacity:1;background-color:rgb(23 26 32 / var(--tw-bg-opacity, 1))}.bg-\[\#181b21\]\/60{background-color:rgb(24 27 33 / 0.6)}.bg-\[\#181c23\]{--tw-bg-opacity:1;background-color:rgb(24 28 35 / var(--tw-bg-opacity, 1))}.bg-\[\#191d24\]{--tw-bg-opacity:1;background-color:rgb(25 29 36 / var(--tw-bg-opacity, 1))}.bg-\[\#1d2129\]{--tw-bg-opacity:1;background-color:rgb(29 33 41 / var(--tw-bg-opacity, 1))}.bg-\[\#cbd5e1\]\/90{background-color:rgb(203 213 225 / 0.9)}.bg-\[rgba\(var\(--accent-rgb\)\2c 0\.15\)\]{background-color:rgba(var(--accent-rgb),0.15)}.bg-amber-500\/15{background-color:rgb(245 158 11 / 0.15)}.bg-black\/65{background-color:rgb(0 0 0 / 0.65)}.bg-black\/75{background-color:rgb(0 0 0 / 0.75)}.bg-black\/80{background-color:rgb(0 0 0 / 0.8)}.bg-white\/20{background-color:rgb(255 255 255 / 0.2)}.bg-white\/\[0\.04\]{background-color:rgb(255 255 255 / 0.04)}.bg-white\/\[0\.05\]{background-color:rgb(255 255 255 / 0.05)}.bg-\[\#e2e8f0\]{--tw-bg-opacity:1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.bg-white\/\[0\.02\]{background-color:rgb(255 255 255 / 0.02)}.p-1{padding:0.25rem}.p-2\.5{padding:0.625rem}.p-3{padding:0.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-4{padding-left:1rem;padding-right:1rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.px-1{padding-left:0.25rem;padding-right:0.25rem}.pb-1\.5{padding-bottom:0.375rem}.pb-2\.5{padding-bottom:0.625rem}.pb-3\.5{padding-bottom:0.875rem}.pb-6{padding-bottom:1.5rem}.pb-7{padding-bottom:1.75rem}.pb-\[106px\]{padding-bottom:106px}.pt-2\.5{padding-top:0.625rem}.pt-3{padding-top:0.75rem}.pt-3\.5{padding-top:0.875rem}.text-left{text-align:left}.text-center{text-align:center}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[15px\]{font-size:15px}.text-\[9px\]{font-size:9px}.text-base{font-size:1rem;line-height:1.5rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-semibold{font-weight:600}.font-medium{font-weight:500}.uppercase{text-transform:uppercase}.tabular-nums{--tw-numeric-spacing:tabular-nums;font-variant-numeric:var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction)}.leading-tight{line-height:1.25}.tracking-tight{letter-spacing:-0.025em}.tracking-wider{letter-spacing:0.05em}.text-\[\#0f172a\]{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.text-\[\#64748b\]{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-\[\#94a3b8\]{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-\[\#cbd5e1\]{--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.text-\[\#e2e8f0\]{--tw-text-opacity:1;color:rgb(226 232 240 / var(--tw-text-opacity, 1))}.text-\[\#f1f5f9\]{--tw-text-opacity:1;color:rgb(241 245 249 / var(--tw-text-opacity, 1))}.text-\[\#f8fafc\]{--tw-text-opacity:1;color:rgb(248 250 252 / var(--tw-text-opacity, 1))}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77 / var(--tw-text-opacity, 1))}.text-amber-300\/90{color:rgb(252 211 77 / 0.9)}.text-\[\#93c5fd\]{--tw-text-opacity:1;color:rgb(147 197 253 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.opacity-0{opacity:0}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-200{transition-duration:200ms}.duration-300{transition-duration:300ms}.hover\:bg-\[rgba\(var\(--accent-rgb\)\2c 0\.24\)\]:hover{background-color:rgba(var(--accent-rgb),0.24)}.hover\:bg-white\/\[0\.07\]:hover{background-color:rgb(255 255 255 / 0.07)}.hover\:bg-white\/\[0\.08\]:hover{background-color:rgb(255 255 255 / 0.08)}.hover\:bg-white\/\[0\.09\]:hover{background-color:rgb(255 255 255 / 0.09)}.hover\:bg-white\/\[0\.1\]:hover{background-color:rgb(255 255 255 / 0.1)}.hover\:bg-white\/\[0\.06\]:hover{background-color:rgb(255 255 255 / 0.06)}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.hover\:opacity-85:hover{opacity:0.85}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.active\:scale-90:active{--tw-scale-x:.9;--tw-scale-y:.9;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.active\:cursor-grabbing:active{cursor:grabbing}@media (min-width: 640px){.sm\:h-\[94vh\]{height:94vh}.sm\:max-h-\[860px\]{max-height:860px}.sm\:items-center{align-items:center}.sm\:rounded-2xl{border-radius:1rem}.sm\:rounded-\[28px\]{border-radius:28px}.sm\:border{border-width:1px}.sm\:border-white\/\[0\.08\]{border-color:rgb(255 255 255 / 0.08)}}</style></head>
 <body class="flex items-center justify-center bg-[#0c0e12]">
   <!-- Main Mobile Frame -->
   <div id="appShell" class="relative w-full max-w-[440px] h-full sm:h-[94vh] sm:max-h-[860px] bg-[#14171c] sm:rounded-[28px] sm:border sm:border-white/[0.08] flex flex-col overflow-hidden shadow-2xl">
@@ -270,7 +274,7 @@ document.addEventListener('click',function(event){
       <div class="flex flex-col items-start justify-center">
         <div class="flex items-center gap-1.5">
           <div id="moonIconWrap" class="w-5 h-5 flex items-center justify-center"></div>
-          <span id="moonPctLabel" class="text-xs font-semibold text-[#e2e8f0] tabular-nums">3%</span>
+          <span id="moonPctLabel" class="text-xs font-semibold text-[#e2e8f0] tabular-nums">15%</span>
         </div>
         <span id="moonPhaseLabel" class="text-[10px] text-[#94a3b8] mt-0.5 truncate max-w-[72px]">Waxing Cres</span>
       </div>
@@ -283,7 +287,7 @@ document.addEventListener('click',function(event){
               <polyline points="15 18 9 12 15 6"></polyline>
             </svg>
           </button>
-          <span id="dateLabel" class="text-[15px] font-semibold text-[#f8fafc] tracking-tight tabular-nums whitespace-nowrap">Dec 10, 2026</span>
+          <span id="dateLabel" class="text-[15px] font-semibold text-[#f8fafc] tracking-tight tabular-nums whitespace-nowrap">Dec 12, 2026</span>
           <button id="nextDayBtn" type="button" aria-label="Next Day" class="w-7 h-7 rounded-lg hover:bg-white/[0.07] active:scale-90 flex items-center justify-center text-[#94a3b8] hover:text-white transition cursor-pointer">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
               <polyline points="9 18 15 12 9 6"></polyline>
@@ -291,87 +295,70 @@ document.addEventListener('click',function(event){
           </button>
         </div>
 
-        <button id="todayBtn" type="button" class="mt-1 px-2.5 py-0.5 rounded-full text-[10px] font-semibold tracking-wider uppercase transition cursor-pointer" style="background-color: rgba(125, 168, 139, 0.18); color: rgb(125, 168, 139); border: 1px solid rgba(125, 168, 139, 0.45);">
-          TODAY
-        </button>
+        <button id="todayBtn" type="button" class="mt-1 px-2.5 py-0.5 rounded-full text-[10px] font-semibold tracking-wider uppercase transition cursor-pointer" style="background-color: rgba(93, 169, 184, 0.18); color: rgb(93, 169, 184); border: 1px solid rgba(93, 169, 184, 0.45);">TODAY</button>
       </div>
 
       <!-- Daily Rainfall Forecast (Hidden outside forecast window) -->
       <div id="weatherWrap" class="flex flex-col items-end justify-center transition-opacity duration-200" style="opacity: 1;">
         <div class="flex items-center gap-1.5">
           <div id="weatherIconWrap" class="w-5 h-5 flex items-center justify-center text-[#cbd5e1]"></div>
-          <span id="rainAmountLabel" class="text-xs font-semibold text-[#e2e8f0] tabular-nums">1.11 in</span>
+          <span id="rainAmountLabel" class="text-xs font-semibold text-[#e2e8f0] tabular-nums">0.15 in</span>
         </div>
-        <span id="weatherDescLabel" class="text-[10px] text-[#94a3b8] mt-0.5 truncate max-w-[72px]">Heavy Rain</span>
+        <span id="weatherDescLabel" class="text-[10px] text-[#94a3b8] mt-0.5 truncate max-w-[72px]">Rain Showers</span>
       </div>
     </section>
 
     <!-- Main Interactive Tide Canvas -->
-    <main id="canvasContainer" class="tide-canvas-wrap relative flex-1 w-full min-h-[240px] bg-[#12151a] overflow-hidden">
-      <canvas id="tideCanvas" class="block w-full h-full" width="948" height="1148"></canvas>
+    <main id="canvasContainer" class="tide-canvas-wrap relative flex-1 w-full min-h-[240px] bg-[#12151a] overflow-hidden pb-[106px]">
+      <canvas id="tideCanvas" class="block w-full h-full" width="948" height="1389"></canvas>
     </main>
-
-    <!-- Bottom High & Low Tide Summary (Uncluttered with subtle vertical dashed divider) -->
-    <footer id="bottomSummaryTrigger" class="relative px-4 pt-2.5 pb-4 bg-[#171a20] border-t border-white/[0.07] shrink-0 cursor-pointer select-none">
-      <!-- Subtle Drawer Grab Pill -->
-      <div class="w-8 h-1 rounded-full bg-white/20 mx-auto mb-2"></div>
-
-      <div class="grid grid-cols-[1fr_auto_1fr] items-stretch gap-2">
-        <!-- Low Tides Column -->
-        <div id="lowTidesCol" class="rounded-xl px-2 py-1.5 transition-colors duration-300" style="background-color: transparent;">
-          <div class="text-[10px] font-semibold uppercase tracking-wider text-[#94a3b8] mb-1">Low Tides</div>
-          <div id="lowTidesList" class="space-y-1"></div>
-        </div>
-
-        <!-- Minimal Dashed Vertical Divider -->
-        <div class="w-px border-r border-dashed border-white/[0.14] my-1"></div>
-
-        <!-- High Tides Column -->
-        <div id="highTidesCol" class="rounded-xl px-2 py-1.5 transition-colors duration-300" style="background-color: transparent;">
-          <div class="text-[10px] font-semibold uppercase tracking-wider text-[#94a3b8] mb-1">High Tides</div>
-          <div id="highTidesList" class="space-y-1"></div>
-        </div>
-      </div>
-    </footer>
 
     <!-- Backdrop Scrim for Slide-Up Drawer -->
     <div id="drawerScrim" class="drawer-scrim fixed inset-0 z-20 bg-black/65 opacity-0 pointer-events-none"></div>
 
-    <!-- Slide-Up Calendar & Annual Events Drawer -->
-    <section id="calendarDrawer" aria-label="Calendar and Tide Events" class="drawer-sheet fixed inset-x-0 bottom-0 z-30 mx-auto w-full max-w-[440px] h-[84%] max-h-[740px] bg-[#15181e] rounded-t-[26px] flex flex-col translate-y-full">
-      <!-- Pop-Colored Drag Handle -->
-      <div id="drawerDragHandle" style="touch-action: none;" class="pt-3.5 pb-3 px-4 flex flex-col items-center cursor-grab active:cursor-grabbing shrink-0 select-none">
-        <div class="w-11 h-1.5 rounded-full accent-bg opacity-90"></div>
+    <!-- Unified Bottom High/Low Summary & Slide-Up Calendar Drawer -->
+    <section id="calendarDrawer" aria-label="Tide Summary, Calendar and Events" class="drawer-sheet fixed inset-x-0 bottom-0 z-30 mx-auto w-full max-w-[440px] h-[88%] max-h-[780px] bg-[#171a20] flex flex-col" style="transform: translateY(513.75px);">
+
+      <!-- High & Low Tide Summary Header (Acts as the Top of the Drawer) -->
+      <div id="drawerTopHandle" style="touch-action: none;" class="relative px-4 pt-2.5 pb-3.5 bg-[#171a20] border-b border-white/[0.06] shrink-0 cursor-grab active:cursor-grabbing select-none">
+        <div id="drawerHandlePill" class="w-9 h-1 rounded-full bg-white/20 mx-auto mb-2 transition-colors duration-200"></div>
+
+        <div class="grid grid-cols-[1fr_auto_1fr] items-stretch gap-2">
+          <div id="lowTidesCol" class="rounded-xl px-2 py-1.5 transition-colors duration-300" style="background-color: transparent;">
+            <div class="text-[10px] font-semibold uppercase tracking-wider text-[#94a3b8] mb-1">Low Tides</div>
+            <div id="lowTidesList" class="space-y-1"></div>
+          </div>
+
+          <div class="w-px border-r border-dashed border-white/[0.14] my-1"></div>
+
+          <div id="highTidesCol" class="rounded-xl px-2 py-1.5 transition-colors duration-300" style="background-color: transparent;">
+            <div class="text-[10px] font-semibold uppercase tracking-wider text-[#94a3b8] mb-1">High Tides</div>
+            <div id="highTidesList" class="space-y-1"></div>
+          </div>
+        </div>
       </div>
 
-      <!-- Drawer Header Controls -->
-      <div class="px-4 pb-2.5 flex items-center justify-between gap-2 border-b border-white/[0.06] shrink-0">
-        <div class="flex items-center gap-1.5">
+      <!-- Month Selector Toolbar -->
+      <div class="px-4 py-2.5 flex items-center justify-between gap-2 bg-[#15181e] border-b border-white/[0.06] shrink-0">
+        <div class="flex items-center gap-1.5 w-full justify-between">
           <button id="calPrevMonthBtn" type="button" aria-label="Previous Month" class="w-8 h-8 rounded-lg bg-white/[0.04] hover:bg-white/[0.09] flex items-center justify-center text-[#cbd5e1] cursor-pointer">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
           </button>
-          <select id="calMonthSelect" aria-label="Select Month" class="minimal-select bg-[#1d2129] text-[#f1f5f9] text-xs font-semibold rounded-lg px-2.5 py-1.5 border border-white/[0.08] focus:outline-none cursor-pointer"><option value="-2">October 2026</option><option value="-1">November 2026</option><option value="0" selected="">December 2026</option><option value="1">January 2027</option><option value="2">February 2027</option><option value="3">March 2027</option><option value="4">April 2027</option><option value="5">May 2027</option><option value="6">June 2027</option><option value="7">July 2027</option><option value="8">August 2027</option><option value="9">September 2027</option><option value="10">October 2027</option><option value="11">November 2027</option><option value="12">December 2027</option></select>
+          <select id="calMonthSelect" aria-label="Select Month" class="minimal-select bg-[#1d2129] text-[#f1f5f9] text-xs font-semibold rounded-lg px-3 py-1.5 border border-white/[0.08] focus:outline-none cursor-pointer"><option value="-2">October 2026</option><option value="-1">November 2026</option><option value="0" selected="">December 2026</option><option value="1">January 2027</option><option value="2">February 2027</option><option value="3">March 2027</option><option value="4">April 2027</option><option value="5">May 2027</option><option value="6">June 2027</option><option value="7">July 2027</option><option value="8">August 2027</option><option value="9">September 2027</option><option value="10">October 2027</option><option value="11">November 2027</option><option value="12">December 2027</option></select>
           <button id="calNextMonthBtn" type="button" aria-label="Next Month" class="w-8 h-8 rounded-lg bg-white/[0.04] hover:bg-white/[0.09] flex items-center justify-center text-[#cbd5e1] cursor-pointer">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
           </button>
         </div>
-
-        <button id="openKingTidesModalBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[rgba(var(--accent-rgb),0.15)] border border-[rgba(var(--accent-rgb),0.4)] accent-text text-xs font-semibold hover:bg-[rgba(var(--accent-rgb),0.22)] active:scale-95 transition cursor-pointer">
-          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M3 6l4.5 5L12 4l4.5 7L21 6l-2 12H5L3 6z"></path></svg>
-          <span>King Tides</span>
-        </button>
       </div>
 
-      <!-- Scrollable Drawer Body -->
-      <div id="drawerScrollBody" class="drawer-scroll flex-1 overflow-y-auto px-4 pt-3 pb-6 space-y-4">
-        <!-- Minimalistic Monthly Calendar -->
+      <!-- Scrollable Calendar Grid + Tabbed Grouped Tide Ranges -->
+      <div id="drawerScrollBody" class="drawer-scroll flex-1 overflow-y-auto bg-[#15181e] px-4 pt-3 pb-6 space-y-4">
         <div class="bg-[#191d24] rounded-2xl p-3 border border-white/[0.06]">
           <div class="grid grid-cols-7 text-center text-[10px] font-semibold uppercase tracking-wider text-[#64748b] pb-1.5">
             <div>Su</div><div>Mo</div><div>Tu</div><div>We</div><div>Th</div><div>Fr</div><div>Sa</div>
           </div>
           <div id="calendarGrid" class="grid grid-cols-7"></div>
 
-          <!-- Minimal Legend -->
           <div class="flex flex-wrap items-center justify-center gap-x-3.5 gap-y-1.5 mt-3 pt-2.5 border-t border-white/[0.06] text-[10px] text-[#94a3b8]">
             <span class="flex items-center gap-1">
               <svg class="w-3.5 h-3.5 accent-text" viewBox="0 0 24 24" fill="currentColor"><path d="M3 6l4.5 5L12 4l4.5 7L21 6l-2 12H5L3 6z"></path></svg>
@@ -396,31 +383,22 @@ document.addEventListener('click',function(event){
           </div>
         </div>
 
-        <!-- Annual Notable & King Tides Feed -->
-        <div>
-          <div class="text-[11px] font-semibold uppercase tracking-wider text-[#94a3b8] mb-2 px-0.5">
-            Notable &amp; King Tides (14-Month Outlook)
+        <!-- Inline King Tides & Notable Tides Tabs -->
+        <div class="space-y-2.5">
+          <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-[#191d24] border border-white/[0.06]">
+            <button id="tabKingTidesBtn" type="button" class="inline-flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-lg text-xs font-semibold transition cursor-pointer" style="background-color: rgba(93, 169, 184, 0.18); color: rgb(93, 169, 184); border: 1px solid rgba(93, 169, 184, 0.45);">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M3 6l4.5 5L12 4l4.5 7L21 6l-2 12H5L3 6z"></path></svg>
+              <span>King Tides</span>
+            </button>
+            <button id="tabNotableTidesBtn" type="button" class="inline-flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-lg text-xs font-semibold transition cursor-pointer" style="background-color: transparent; color: rgb(148, 163, 184); border: 1px solid transparent;">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"></polygon></svg>
+              <span>Notable Tides</span>
+            </button>
           </div>
           <div id="annualEventsList" class="space-y-2"></div>
         </div>
       </div>
     </section>
-
-    <!-- King Tides Quick-Jump Modal -->
-    <div id="kingTidesModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-xs">
-      <div class="w-full max-w-[360px] bg-[#181c23] border border-white/[0.1] rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[76vh]">
-        <div class="px-4 py-3 border-b border-white/[0.07] flex items-center justify-between">
-          <div class="flex items-center gap-2">
-            <svg class="w-4 h-4 accent-text" viewBox="0 0 24 24" fill="currentColor"><path d="M3 6l4.5 5L12 4l4.5 7L21 6l-2 12H5L3 6z"></path></svg>
-            <h3 class="text-sm font-semibold text-[#f1f5f9]">Oregon King Tides</h3>
-          </div>
-          <button id="closeKingTidesModalBtn" type="button" class="w-7 h-7 rounded-lg hover:bg-white/[0.08] flex items-center justify-center text-[#94a3b8] hover:text-white cursor-pointer">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-          </button>
-        </div>
-        <div id="kingTidesModalList" class="drawer-scroll p-3 overflow-y-auto space-y-1.5"></div>
-      </div>
-    </div>
 
     <!-- Fallback Source Code Export Modal -->
     <div id="exportCodeModal" class="hidden fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/80 backdrop-blur-xs">
@@ -453,17 +431,15 @@ document.addEventListener('click',function(event){
           </button>
         </div>
 
-        <!-- Station Selection -->
         <div>
           <label class="block text-[11px] font-semibold uppercase tracking-wider text-[#94a3b8] mb-2">Tide Station</label>
           <div id="stationOptions" class="grid grid-cols-1 gap-1.5"></div>
         </div>
 
-        <!-- Waveform Swipe Mode -->
         <div>
           <label class="block text-[11px] font-semibold uppercase tracking-wider text-[#94a3b8] mb-2">Waveform Transition</label>
           <div class="grid grid-cols-2 gap-2">
-            <button type="button" data-mode="morph" class="mode-option-btn px-3 py-2.5 rounded-xl border text-left transition cursor-pointer" style="background-color: rgba(125, 168, 139, 0.16); border-color: rgba(125, 168, 139, 0.55);">
+            <button type="button" data-mode="morph" class="mode-option-btn px-3 py-2.5 rounded-xl border text-left transition cursor-pointer" style="background-color: rgba(93, 169, 184, 0.16); border-color: rgba(93, 169, 184, 0.55);">
               <div class="text-xs font-semibold text-[#f1f5f9]">In-Place Morph</div>
               <div class="text-[10px] text-[#94a3b8] mt-0.5">Wave reshapes day-to-day</div>
             </button>
@@ -474,13 +450,11 @@ document.addEventListener('click',function(event){
           </div>
         </div>
 
-        <!-- Pop-Color Palette -->
         <div>
           <label class="block text-[11px] font-semibold uppercase tracking-wider text-[#94a3b8] mb-2">Pop Accent Palette</label>
           <div id="paletteOptions" class="grid grid-cols-5 gap-2"></div>
         </div>
 
-        <!-- Export / Download Standalone App File -->
         <div class="pt-3 border-t border-white/[0.06] flex flex-col gap-2.5">
           <div>
             <div class="text-xs font-semibold text-[#f1f5f9]">Standalone App File</div>
@@ -597,7 +571,7 @@ document.addEventListener('click',function(event){
 
     const state = {
       stationId: safeGet('tide_station_id', '9437908'),
-      paletteId: safeGet('tide_palette_id', 'sage'),
+      paletteId: safeGet('tide_palette_id', 'cyan'),
       scrollMode: safeGet('tide_scroll_mode', 'morph'),
       viewDayOffset: 0,
       morphFromDay: 0,
@@ -605,6 +579,7 @@ document.addEventListener('click',function(event){
       morphProgress: 1,
       morphAnimating: false,
       morphDirection: 0,
+      morphDragStartPos: null,
       dragSwipeOffset: 0,
       ribbonDayOffset: 0,
       ribbonVelocity: 0,
@@ -618,7 +593,8 @@ document.addEventListener('click',function(event){
       floodDays: {},
       isLive: false,
       loading: true,
-      calendarMonthOffset: 0
+      calendarMonthOffset: 0,
+      activeEventTab: 'king'
     };
 
     function getCurrentStation() {
@@ -1215,13 +1191,15 @@ document.addEventListener('click',function(event){
 
       const todayBtn = document.getElementById('todayBtn');
       if (dayIdx === 0) {
+        todayBtn.textContent = 'TODAY';
         todayBtn.style.backgroundColor = `rgba(${palette.rgb}, 0.18)`;
         todayBtn.style.color = palette.hex;
         todayBtn.style.border = `1px solid rgba(${palette.rgb}, 0.45)`;
       } else {
-        todayBtn.style.backgroundColor = 'rgba(255, 255, 255, 0.05)';
-        todayBtn.style.color = '#94a3b8';
-        todayBtn.style.border = '1px solid rgba(255, 255, 255, 0.08)';
+        todayBtn.textContent = 'GO TO TODAY';
+        todayBtn.style.backgroundColor = 'rgba(255, 255, 255, 0.06)';
+        todayBtn.style.color = '#e2e8f0';
+        todayBtn.style.border = '1px solid rgba(255, 255, 255, 0.14)';
       }
 
       const moon = getMoonPhaseInfo(dayIdx);
@@ -1344,23 +1322,29 @@ document.addEventListener('click',function(event){
       let morphT = 1;
       let fromDay = state.morphFromDay;
       let toDay = state.morphToDay;
-      let backdropShiftPx = 0;
+      let continuousDayPos = state.viewDayOffset;
 
       if (state.scrollMode === 'ribbon') {
         windowStartDay = state.ribbonDayOffset;
+        continuousDayPos = state.ribbonDayOffset;
       } else {
         if (state.isDraggingMorph && Math.abs(state.dragSwipeOffset) > 0.001) {
           fromDay = state.viewDayOffset;
           const dir = state.dragSwipeOffset < 0 ? 1 : -1;
           toDay = Math.max(MIN_DAY_OFFSET, Math.min(MAX_DAY_OFFSET, state.viewDayOffset + dir));
           morphT = Math.min(0.65, Math.abs(state.dragSwipeOffset));
-          backdropShiftPx = state.dragSwipeOffset * plotW * 0.85;
+          continuousDayPos = state.viewDayOffset - state.dragSwipeOffset;
         } else if (state.morphAnimating) {
           const p = Math.max(0, Math.min(1, state.morphProgress));
           morphT = 1 - Math.pow(1 - p, 3);
-          backdropShiftPx = -(1 - morphT) * state.morphDirection * plotW * 0.85;
+          const startPos = state.morphDragStartPos !== null
+            ? state.morphDragStartPos
+            : fromDay;
+          continuousDayPos = startPos + (toDay - startPos) * morphT;
         } else {
           windowStartDay = state.viewDayOffset;
+          continuousDayPos = state.viewDayOffset;
+          state.morphDragStartPos = null;
         }
       }
 
@@ -1370,28 +1354,18 @@ document.addEventListener('click',function(event){
       ctx.rect(padLeft, padTop - 12, plotW, plotH + 12);
       ctx.clip();
 
-      const drawDaylightForDayIndex = (dIdx, offsetPx) => {
-        const dl = getOregonDaylightHours(dIdx);
-        const x1 = padLeft + (dl.sunrise / 24) * plotW + offsetPx;
-        const x2 = padLeft + (dl.sunset / 24) * plotW + offsetPx;
+      const firstBandDay = Math.floor(continuousDayPos) - 1;
+      const lastBandDay = Math.ceil(continuousDayPos) + 2;
+      for (let d = firstBandDay; d <= lastBandDay; d++) {
+        const dl = getOregonDaylightHours(d);
+        const x1 = padLeft + (d + dl.sunrise / 24 - continuousDayPos) * plotW;
+        const x2 = padLeft + (d + dl.sunset / 24 - continuousDayPos) * plotW;
         if (x2 > padLeft && x1 < padLeft + plotW) {
           ctx.fillStyle = 'rgba(255, 255, 255, 0.042)';
           ctx.fillRect(x1, padTop - 12, x2 - x1, plotH + 12);
         }
-      };
-
-      if (state.scrollMode === 'ribbon') {
-        const firstDay = Math.floor(windowStartDay) - 1;
-        const lastDay = Math.ceil(windowStartDay) + 2;
-        for (let d = firstDay; d <= lastDay; d++) {
-          const dl = getOregonDaylightHours(d);
-          const x1 = padLeft + ((d + dl.sunrise / 24 - windowStartDay) * plotW);
-          const x2 = padLeft + ((d + dl.sunset / 24 - windowStartDay) * plotW);
-          if (x2 > padLeft && x1 < padLeft + plotW) {
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.042)';
-            ctx.fillRect(x1, padTop - 12, x2 - x1, plotH + 12);
-          }
-          const xMid = padLeft + (d - windowStartDay) * plotW;
+        if (state.scrollMode === 'ribbon') {
+          const xMid = padLeft + (d - continuousDayPos) * plotW;
           if (xMid >= padLeft && xMid <= padLeft + plotW) {
             ctx.strokeStyle = 'rgba(255, 255, 255, 0.06)';
             ctx.lineWidth = 1;
@@ -1400,12 +1374,6 @@ document.addEventListener('click',function(event){
             ctx.lineTo(xMid, padTop + plotH);
             ctx.stroke();
           }
-        }
-      } else {
-        drawDaylightForDayIndex(toDay, backdropShiftPx);
-        if (Math.abs(backdropShiftPx) > 0.5) {
-          const prevOffset = backdropShiftPx > 0 ? backdropShiftPx - plotW * 0.85 : backdropShiftPx + plotW * 0.85;
-          drawDaylightForDayIndex(fromDay, prevOffset);
         }
       }
       ctx.restore();
@@ -1472,7 +1440,6 @@ document.addEventListener('click',function(event){
       ctx.fillStyle = grad;
       ctx.fill();
 
-      // Highlight Peak Dot if active day has Flood Watch
       const activeDay = getActiveDisplayDayIndex();
       if (state.floodDays[activeDay] && (!state.morphAnimating || morphT > 0.7)) {
         const dayHighs = state.hiloEvents.filter(e => e.dayIndex === activeDay && e.type === 'H');
@@ -1513,14 +1480,37 @@ document.addEventListener('click',function(event){
         ctx.fillText(t.label, x, padTop + plotH + 7);
       });
 
-      // 5. Thin Pop-Colored Vertical Time / Scrubber Line & Floating Pill
+      // 5. Vertical Time / Scrubber Line & Floating Pill
       let indicatorHour = null;
-      let isScrubbing = state.isDraggingScrubber && state.scrubHour !== null;
+      const isScrubbing = state.scrubHour !== null;
 
       if (isScrubbing) {
         indicatorHour = Math.max(0, Math.min(24, state.scrubHour));
       } else if (activeDay === 0) {
         indicatorHour = nowParts.hourDecimal;
+      }
+
+      // Draw subtle dotted reference line at actual current time when scrubbed away on Today
+      if (activeDay === 0 && isScrubbing) {
+        const nowU = Math.max(0, Math.min(1, nowParts.hourDecimal / 24));
+        const xNow = padLeft + nowU * plotW;
+        const hNow = sampleHeightAtNormX(nowU);
+        const yNowDot = yForFt(hNow);
+
+        ctx.save();
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.42)';
+        ctx.lineWidth = 1.25;
+        ctx.setLineDash([3, 4]);
+        ctx.beginPath();
+        ctx.moveTo(xNow, padTop - 8);
+        ctx.lineTo(xNow, padTop + plotH);
+        ctx.stroke();
+        ctx.restore();
+
+        ctx.beginPath();
+        ctx.arc(xNow, yNowDot, 2.8, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(148, 163, 184, 0.75)';
+        ctx.fill();
       }
 
       if (indicatorHour !== null) {
@@ -1530,17 +1520,26 @@ document.addEventListener('click',function(event){
         const hNext = sampleHeightAtNormX(Math.min(1, u + 0.01));
         const isRising = hNext >= hVal;
         const yDot = yForFt(hVal);
+        const useGreyDotted = activeDay !== 0;
 
-        ctx.strokeStyle = palette.hex;
-        ctx.lineWidth = 1.25;
+        ctx.save();
+        if (useGreyDotted) {
+          ctx.strokeStyle = 'rgba(148, 163, 184, 0.65)';
+          ctx.lineWidth = 1.25;
+          ctx.setLineDash([3, 4]);
+        } else {
+          ctx.strokeStyle = palette.hex;
+          ctx.lineWidth = 1.25;
+        }
         ctx.beginPath();
         ctx.moveTo(xLine, padTop - 8);
         ctx.lineTo(xLine, padTop + plotH);
         ctx.stroke();
+        ctx.restore();
 
         ctx.beginPath();
         ctx.arc(xLine, yDot, 3.6, 0, Math.PI * 2);
-        ctx.fillStyle = palette.hex;
+        ctx.fillStyle = useGreyDotted ? '#94a3b8' : palette.hex;
         ctx.fill();
         ctx.strokeStyle = '#12151a';
         ctx.lineWidth = 1.5;
@@ -1574,6 +1573,7 @@ document.addEventListener('click',function(event){
       const clamped = Math.max(MIN_DAY_OFFSET, Math.min(MAX_DAY_OFFSET, Math.round(targetDay)));
       state.scrubHour = null;
       state.isDraggingScrubber = false;
+      state.morphDragStartPos = null;
 
       if (state.scrollMode === 'ribbon') {
         state.ribbonDayOffset = clamped;
@@ -1619,6 +1619,7 @@ document.addEventListener('click',function(event){
           state.morphProgress = 1;
           state.morphAnimating = false;
           state.morphFromDay = state.morphToDay;
+          state.morphDragStartPos = null;
         }
         needsRedraw = true;
       }
@@ -1708,6 +1709,9 @@ document.addEventListener('click',function(event){
           clearHoldTimer();
           if (Math.abs(dx) >= Math.abs(dy)) {
             gestureMode = 'swipe';
+            // Clear any pinned scrubber line as soon as the user swipes between days
+            state.scrubHour = null;
+            state.isDraggingScrubber = false;
             if (state.scrollMode === 'ribbon') {
               state.isDraggingRibbon = true;
             } else {
@@ -1751,7 +1755,13 @@ document.addEventListener('click',function(event){
 
         if (gestureMode === 'scrub') {
           state.isDraggingScrubber = false;
-          state.scrubHour = null;
+          // Snap back to current time only if dragged very close (~22 mins) to actual current time on Today
+          if (getActiveDisplayDayIndex() === 0 && state.scrubHour !== null) {
+            const nowHour = getOregonNowParts().hourDecimal;
+            if (Math.abs(state.scrubHour - nowHour) <= 0.38) {
+              state.scrubHour = null;
+            }
+          }
           drawChart();
         } else if (gestureMode === 'swipe') {
           if (state.scrollMode === 'ribbon') {
@@ -1765,6 +1775,7 @@ document.addEventListener('click',function(event){
               if (target !== state.viewDayOffset) {
                 const currentEased = Math.min(0.65, Math.abs(swipeRatio));
                 const resumeProgress = 1 - Math.cbrt(1 - currentEased);
+                state.morphDragStartPos = state.viewDayOffset - swipeRatio;
                 state.morphFromDay = state.viewDayOffset;
                 state.morphToDay = target;
                 state.morphDirection = dir;
@@ -1775,10 +1786,20 @@ document.addEventListener('click',function(event){
                 updateUIForCurrentWindow();
                 drawChart();
               } else {
+                state.morphDragStartPos = state.viewDayOffset - swipeRatio;
+                state.morphFromDay = state.viewDayOffset;
+                state.morphToDay = state.viewDayOffset;
+                state.morphProgress = 0.05;
+                state.morphAnimating = true;
                 state.dragSwipeOffset = 0;
                 drawChart();
               }
             } else {
+              state.morphDragStartPos = state.viewDayOffset - swipeRatio;
+              state.morphFromDay = state.viewDayOffset;
+              state.morphToDay = state.viewDayOffset;
+              state.morphProgress = 0.05;
+              state.morphAnimating = true;
               state.dragSwipeOffset = 0;
               drawChart();
             }
@@ -1792,16 +1813,41 @@ document.addEventListener('click',function(event){
     }
 
     // =========================================================================
-    // 7. SLIDE-UP DRAWER, MONTHLY CALENDAR & GROUPED KING TIDES
+    // 7. UNIFIED SLIDE-UP DRAWER, MONTHLY CALENDAR & GROUPED TIDE RANGES
     // =========================================================================
     let isDrawerOpen = false;
+
+    function getClosedDrawerTranslateY() {
+      const drawer = document.getElementById('calendarDrawer');
+      const topHandle = document.getElementById('drawerTopHandle');
+      if (!drawer || !topHandle) return 560;
+      const drawerH = drawer.getBoundingClientRect().height || 560;
+      const handleH = topHandle.getBoundingClientRect().height || 106;
+      return Math.max(120, drawerH - handleH);
+    }
+
+    function setDrawerOpenVisuals(open) {
+      const drawer = document.getElementById('calendarDrawer');
+      const pill = document.getElementById('drawerHandlePill');
+      if (!drawer || !pill) return;
+      if (open) {
+        drawer.classList.add('drawer-open');
+        pill.classList.remove('bg-white/20');
+        pill.classList.add('accent-bg');
+      } else {
+        drawer.classList.remove('drawer-open');
+        pill.classList.add('bg-white/20');
+        pill.classList.remove('accent-bg');
+      }
+    }
 
     function openDrawer() {
       isDrawerOpen = true;
       const drawer = document.getElementById('calendarDrawer');
       const scrim = document.getElementById('drawerScrim');
       drawer.classList.remove('dragging');
-      drawer.style.transform = 'translateY(0%)';
+      drawer.style.transform = 'translateY(0px)';
+      setDrawerOpenVisuals(true);
       scrim.classList.remove('pointer-events-none');
       scrim.style.opacity = '1';
 
@@ -1818,106 +1864,139 @@ document.addEventListener('click',function(event){
       const drawer = document.getElementById('calendarDrawer');
       const scrim = document.getElementById('drawerScrim');
       drawer.classList.remove('dragging');
-      drawer.style.transform = 'translateY(100%)';
+      drawer.style.transform = `translateY(${getClosedDrawerTranslateY()}px)`;
+      setDrawerOpenVisuals(false);
       scrim.classList.add('pointer-events-none');
       scrim.style.opacity = '0';
     }
 
     function setupDrawerGestures() {
-      const trigger = document.getElementById('bottomSummaryTrigger');
       const scrim = document.getElementById('drawerScrim');
       const drawer = document.getElementById('calendarDrawer');
-      const handle = document.getElementById('drawerDragHandle');
+      const topHandle = document.getElementById('drawerTopHandle');
       const scrollBody = document.getElementById('drawerScrollBody');
 
-      trigger.addEventListener('click', openDrawer);
       scrim.addEventListener('click', closeDrawer);
 
       let dragging = false;
       let startY = 0;
-      let currentDy = 0;
+      let startTranslateY = 0;
+      let currentTranslateY = 0;
+      let closedY = 560;
+      let movedDuringTouch = false;
 
-      const onStart = clientY => {
+      const beginDrawerDrag = clientY => {
         dragging = true;
+        movedDuringTouch = false;
         startY = clientY;
-        currentDy = 0;
+        closedY = getClosedDrawerTranslateY();
+        startTranslateY = isDrawerOpen ? 0 : closedY;
+        currentTranslateY = startTranslateY;
         drawer.classList.add('dragging');
+        scrim.classList.remove('pointer-events-none');
       };
 
-      const onMove = clientY => {
+      const moveDrawerDrag = clientY => {
         if (!dragging) return;
-        const dy = Math.max(0, clientY - startY);
-        currentDy = dy;
-        drawer.style.transform = `translateY(${dy}px)`;
+        const dy = clientY - startY;
+        if (Math.abs(dy) > 6) movedDuringTouch = true;
+        currentTranslateY = Math.max(0, Math.min(closedY, startTranslateY + dy));
+        drawer.style.transform = `translateY(${currentTranslateY}px)`;
+        const progress = 1 - currentTranslateY / Math.max(1, closedY);
+        scrim.style.opacity = String(Math.max(0, Math.min(1, progress)));
+        setDrawerOpenVisuals(progress > 0.15);
       };
 
-      const onEnd = () => {
+      const finishDrawerDrag = () => {
         if (!dragging) return;
         dragging = false;
         drawer.classList.remove('dragging');
-        if (currentDy > 80) {
-          closeDrawer();
+
+        if (!movedDuringTouch) {
+          if (isDrawerOpen) closeDrawer();
+          else openDrawer();
+          return;
+        }
+
+        const delta = currentTranslateY - startTranslateY;
+        if (!isDrawerOpen) {
+          if (-delta > Math.min(75, closedY * 0.16)) openDrawer();
+          else closeDrawer();
         } else {
-          drawer.style.transform = 'translateY(0%)';
+          if (delta > Math.min(75, closedY * 0.16)) closeDrawer();
+          else openDrawer();
         }
       };
 
-      handle.addEventListener('touchstart', e => {
-        if (e.touches.length) onStart(e.touches[0].clientY);
+      topHandle.addEventListener('touchstart', e => {
+        if (e.touches.length) beginDrawerDrag(e.touches[0].clientY);
       }, { passive: true });
-      handle.addEventListener('touchmove', e => {
+      topHandle.addEventListener('touchmove', e => {
         if (dragging && e.touches.length) {
           e.preventDefault();
-          onMove(e.touches[0].clientY);
+          moveDrawerDrag(e.touches[0].clientY);
         }
       }, { passive: false });
-      handle.addEventListener('touchend', onEnd);
-      handle.addEventListener('touchcancel', onEnd);
+      topHandle.addEventListener('touchend', finishDrawerDrag);
+      topHandle.addEventListener('touchcancel', finishDrawerDrag);
 
-      handle.addEventListener('mousedown', e => {
-        onStart(e.clientY);
-        const mm = ev => onMove(ev.clientY);
+      topHandle.addEventListener('mousedown', e => {
+        beginDrawerDrag(e.clientY);
+        const mm = ev => moveDrawerDrag(ev.clientY);
         const mu = () => {
           window.removeEventListener('mousemove', mm);
           window.removeEventListener('mouseup', mu);
-          onEnd();
+          finishDrawerDrag();
         };
         window.addEventListener('mousemove', mm);
         window.addEventListener('mouseup', mu);
       });
 
+      let bodyTouchStartY = 0;
       scrollBody.addEventListener('touchstart', e => {
         if (scrollBody.scrollTop <= 0 && e.touches.length) {
-          startY = e.touches[0].clientY;
-          currentDy = 0;
+          bodyTouchStartY = e.touches[0].clientY;
         }
       }, { passive: true });
 
       scrollBody.addEventListener('touchmove', e => {
-        if (scrollBody.scrollTop <= 0 && e.touches.length) {
-          const dy = e.touches[0].clientY - startY;
+        if (isDrawerOpen && scrollBody.scrollTop <= 0 && e.touches.length) {
+          const dy = e.touches[0].clientY - bodyTouchStartY;
           if (dy > 10 && !dragging) {
-            dragging = true;
-            drawer.classList.add('dragging');
+            beginDrawerDrag(e.touches[0].clientY);
           }
           if (dragging) {
             e.preventDefault();
-            onMove(e.touches[0].clientY);
+            moveDrawerDrag(e.touches[0].clientY);
           }
         }
       }, { passive: false });
 
-      scrollBody.addEventListener('touchend', onEnd);
-      scrollBody.addEventListener('touchcancel', onEnd);
+      scrollBody.addEventListener('touchend', finishDrawerDrag);
+      scrollBody.addEventListener('touchcancel', finishDrawerDrag);
+
+      window.addEventListener('resize', () => {
+        if (!isDrawerOpen && !dragging) {
+          drawer.style.transform = `translateY(${getClosedDrawerTranslateY()}px)`;
+        }
+      });
+
+      requestAnimationFrame(() => {
+        if (!isDrawerOpen) {
+          drawer.classList.add('dragging');
+          drawer.style.transform = `translateY(${getClosedDrawerTranslateY()}px)`;
+          requestAnimationFrame(() => drawer.classList.remove('dragging'));
+        }
+      });
     }
 
-    function getGroupedKingTideWindows() {
-      const kingEvents = state.hiloEvents
-        .filter(ev => ev.eventTier === 'king')
+    function getGroupedTideWindows(tier) {
+      const filteredEvents = state.hiloEvents
+        .filter(ev => ev.eventTier === tier && (tier === 'king' || ev.dayIndex >= -7))
         .sort((a, b) => a.civilDays - b.civilDays);
 
       const groups = [];
-      kingEvents.forEach(ev => {
+      filteredEvents.forEach(ev => {
         const lastGroup = groups[groups.length - 1];
         if (lastGroup && (ev.dayIndex - lastGroup.endDayIndex) <= 3) {
           lastGroup.endDayIndex = Math.max(lastGroup.endDayIndex, ev.dayIndex);
@@ -1940,49 +2019,6 @@ document.addEventListener('click',function(event){
       });
 
       return groups;
-    }
-
-    function openKingTidesModal() {
-      const palette = getCurrentPalette();
-      const modal = document.getElementById('kingTidesModal');
-      const listEl = document.getElementById('kingTidesModalList');
-      const groups = getGroupedKingTideWindows();
-
-      if (!groups.length) {
-        listEl.innerHTML = `<div class="text-xs text-[#94a3b8] text-center py-6">No King Tide windows found in range.</div>`;
-      } else {
-        listEl.innerHTML = groups.map(grp => {
-          const primaryEv = grp.peakHigh || grp.deepestLow || grp.events[0];
-          const jumpDay = primaryEv.dayIndex;
-          const dateRangeLabel = formatDisplayDateRange(grp.startDayIndex, grp.endDayIndex);
-          const subParts = [];
-          if (grp.peakHigh) subParts.push(`Peak ${grp.peakHigh.height.toFixed(1)} ft`);
-          if (grp.deepestLow) subParts.push(`Low ${grp.deepestLow.height.toFixed(1)} ft`);
-
-          return `<button type="button" data-jump-day="${jumpDay}"
-            class="king-jump-row w-full flex items-center justify-between px-3 py-2.5 rounded-xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/[0.06] text-left transition cursor-pointer">
-            <div class="flex items-center gap-2.5 min-w-0">
-              ${crownFilledSvgInline(palette.hex)}
-              <div class="min-w-0">
-                <div class="text-xs font-semibold text-[#f1f5f9] truncate">${dateRangeLabel}</div>
-                <div class="text-[10px] text-[#94a3b8]">${subParts.join(' • ')}</div>
-              </div>
-            </div>
-            <span class="text-[11px] font-semibold accent-text shrink-0 ml-2">View &rarr;</span>
-          </button>`;
-        }).join('');
-
-        listEl.querySelectorAll('.king-jump-row').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const targetDay = parseInt(btn.getAttribute('data-jump-day'), 10);
-            modal.classList.add('hidden');
-            closeDrawer();
-            navigateToDay(targetDay, true);
-          });
-        });
-      }
-
-      modal.classList.remove('hidden');
     }
 
     function renderCalendarAndEvents() {
@@ -2082,38 +2118,70 @@ document.addEventListener('click',function(event){
         });
       });
 
-      const feedEl = document.getElementById('annualEventsList');
-      const notableAndKing = state.hiloEvents
-        .filter(ev => ev.eventTier !== 'none' && ev.dayIndex >= -7)
-        .sort((a, b) => a.civilDays - b.civilDays);
+      // Style inline King Tides & Notable Tides tabs
+      const kingTabBtn = document.getElementById('tabKingTidesBtn');
+      const notableTabBtn = document.getElementById('tabNotableTidesBtn');
+      const isKingTab = state.activeEventTab === 'king';
 
-      if (!notableAndKing.length) {
-        feedEl.innerHTML = `<div class="text-xs text-[#94a3b8] py-4 text-center">No notable events in range.</div>`;
+      if (kingTabBtn && notableTabBtn) {
+        if (isKingTab) {
+          kingTabBtn.style.backgroundColor = `rgba(${palette.rgb}, 0.18)`;
+          kingTabBtn.style.color = palette.hex;
+          kingTabBtn.style.border = `1px solid rgba(${palette.rgb}, 0.45)`;
+          notableTabBtn.style.backgroundColor = 'transparent';
+          notableTabBtn.style.color = '#94a3b8';
+          notableTabBtn.style.border = '1px solid transparent';
+        } else {
+          notableTabBtn.style.backgroundColor = `rgba(${palette.rgb}, 0.18)`;
+          notableTabBtn.style.color = palette.hex;
+          notableTabBtn.style.border = `1px solid rgba(${palette.rgb}, 0.45)`;
+          kingTabBtn.style.backgroundColor = 'transparent';
+          kingTabBtn.style.color = '#94a3b8';
+          kingTabBtn.style.border = '1px solid transparent';
+        }
+      }
+
+      const feedEl = document.getElementById('annualEventsList');
+      const groupedWindows = getGroupedTideWindows(state.activeEventTab);
+
+      if (!groupedWindows.length) {
+        const emptyLabel = isKingTab ? 'No King Tide windows found in range.' : 'No Notable Tide windows found in range.';
+        feedEl.innerHTML = `<div class="text-xs text-[#94a3b8] py-4 text-center">${emptyLabel}</div>`;
       } else {
-        feedEl.innerHTML = notableAndKing.map(ev => {
-          const isKing = ev.eventTier === 'king';
-          const icon = isKing ? crownFilledSvgInline(palette.hex) : starOutlineSvgInline(palette.hex);
-          const typeLabel = ev.type === 'H' ? 'High Tide' : 'Low Tide';
-          const tierLabel = isKing ? 'King Tide' : 'Notable';
-          const floodFlag = (ev.type === 'H' && state.floodDays[ev.dayIndex])
+        feedEl.innerHTML = groupedWindows.map(grp => {
+          const primaryEv = grp.peakHigh || grp.deepestLow || grp.events[0];
+          const jumpDay = primaryEv.dayIndex;
+          const dateRangeLabel = formatDisplayDateRange(grp.startDayIndex, grp.endDayIndex);
+          const icon = isKingTab ? crownFilledSvgInline(palette.hex) : starOutlineSvgInline(palette.hex);
+
+          const subParts = [];
+          if (grp.peakHigh) subParts.push(`Peak ${grp.peakHigh.height.toFixed(1)} ft`);
+          if (grp.deepestLow) subParts.push(`Low ${grp.deepestLow.height.toFixed(1)} ft`);
+
+          let hasFloodInRange = false;
+          for (let d = grp.startDayIndex; d <= grp.endDayIndex; d++) {
+            if (state.floodDays[d]) {
+              hasFloodInRange = true;
+              break;
+            }
+          }
+          const floodFlag = hasFloodInRange
             ? `<span class="ml-1.5 inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 text-[9px] font-semibold">Flood Watch</span>`
             : '';
 
-          return `<button type="button" data-feed-day="${ev.dayIndex}"
+          return `<button type="button" data-feed-day="${jumpDay}"
             class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl bg-[#191d24] hover:bg-white/[0.06] border border-white/[0.06] text-left transition cursor-pointer">
             <div class="flex items-center gap-2.5 min-w-0">
               ${icon}
               <div class="min-w-0">
                 <div class="text-xs font-semibold text-[#f1f5f9] flex items-center flex-wrap">
-                  <span>${formatDisplayDayIndex(ev.dayIndex)}</span>
+                  <span>${dateRangeLabel}</span>
                   ${floodFlag}
                 </div>
-                <div class="text-[10px] text-[#94a3b8]">${tierLabel} ${typeLabel} • ${formatCivilDays12h(ev.civilDays)}</div>
+                <div class="text-[10px] text-[#94a3b8]">${subParts.join(' • ')}</div>
               </div>
             </div>
-            <div class="text-xs font-semibold ${isKing ? 'accent-text' : 'text-[#e2e8f0]'} tabular-nums shrink-0 ml-2">
-              ${ev.height.toFixed(1)} ft
-            </div>
+            <span class="text-[11px] font-semibold ${isKingTab ? 'accent-text' : 'text-[#cbd5e1]'} shrink-0 ml-2">View &rarr;</span>
           </button>`;
         }).join('');
 
@@ -2193,7 +2261,10 @@ document.addEventListener('click',function(event){
       });
     }
 
-    window.addEventListener('DOMContentLoaded', () => {
+    function initApp() {
+      if (window.__tideAppInitialized) return;
+      window.__tideAppInitialized = true;
+
       applyPalette(state.paletteId);
       renderSettingsUI();
 
@@ -2261,19 +2332,18 @@ document.addEventListener('click',function(event){
         renderCalendarAndEvents();
       });
 
-      document.getElementById('openKingTidesModalBtn').addEventListener('click', openKingTidesModal);
-      document.getElementById('closeKingTidesModalBtn').addEventListener('click', () => {
-        document.getElementById('kingTidesModal').classList.add('hidden');
+      document.getElementById('tabKingTidesBtn').addEventListener('click', () => {
+        state.activeEventTab = 'king';
+        renderCalendarAndEvents();
       });
-      document.getElementById('kingTidesModal').addEventListener('click', e => {
-        if (e.target.id === 'kingTidesModal') {
-          document.getElementById('kingTidesModal').classList.add('hidden');
-        }
+      document.getElementById('tabNotableTidesBtn').addEventListener('click', () => {
+        state.activeEventTab = 'notable';
+        renderCalendarAndEvents();
       });
 
       function getCleanExportHtml() {
         const clone = document.documentElement.cloneNode(true);
-        const clearIds = ['lowTidesList', 'highTidesList', 'calendarGrid', 'annualEventsList', 'kingTidesModalList', 'stationOptions', 'paletteOptions', 'moonIconWrap', 'weatherIconWrap'];
+        const clearIds = ['lowTidesList', 'highTidesList', 'calendarGrid', 'annualEventsList', 'stationOptions', 'paletteOptions', 'moonIconWrap', 'weatherIconWrap'];
         clearIds.forEach(id => {
           const el = clone.querySelector('#' + id);
           if (el) el.innerHTML = '';
@@ -2282,8 +2352,6 @@ document.addEventListener('click',function(event){
         if (settingsModal) settingsModal.classList.add('hidden');
         const exportModal = clone.querySelector('#exportCodeModal');
         if (exportModal) exportModal.classList.add('hidden');
-        const kingModal = clone.querySelector('#kingTidesModal');
-        if (kingModal) kingModal.classList.add('hidden');
         return '<!DOCTYPE html>\n' + clone.outerHTML;
       }
 
@@ -2345,7 +2413,13 @@ document.addEventListener('click',function(event){
 
       loadStationData(state.stationId);
       requestAnimationFrame(animationLoop);
-    });
+    }
+
+    if (document.readyState === 'loading') {
+      window.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
   </script>
 
 </body></html>
